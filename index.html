@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neqdar | نقدر الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{margin:0;background:#FFF7ED;color:#1F2937}
+header{background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;padding:38px 18px 30px;text-align:center;border-radius:0 0 36px 36px}
+header h1{font-size:44px;margin:0} header h1 span{color:#FDE68A}
+header p{font-size:20px;opacity:.95}
+.topbar{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.22);padding:8px 16px;border-radius:999px;font-weight:bold}
+.wrap{max-width:1100px;margin:auto;padding:20px 16px 70px}
+h2.sec{font-size:28px;text-align:center;margin:28px 0 6px}
+p.sub{text-align:center;color:#6B7280;font-size:18px;margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+@media(max-width:750px){.cards{grid-template-columns:1fr} header h1{font-size:34px}}
+.card{border-radius:28px;padding:28px 18px;color:#fff;cursor:pointer;text-align:center;transition:.25s;box-shadow:0 14px 30px rgba(0,0,0,.15)}
+.card:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 0 0 5px #FDE68A,0 20px 40px rgba(0,0,0,.22)}
+.card .icon{font-size:62px}.card h3{font-size:30px;margin:10px 0 5px}.card p{font-size:18px;margin:0;opacity:.95}
+.card button{margin-top:16px;background:#fff;border:0;padding:12px 22px;border-radius:999px;font-weight:900;font-size:18px;cursor:pointer}
+.blue{background:linear-gradient(180deg,#3B82F6,#1D4ED8)}.blue button{color:#1D4ED8}
+.purple{background:linear-gradient(180deg,#A855F7,#7C3AED)}.purple button{color:#7C3AED}
+.orange{background:linear-gradient(180deg,#FB923C,#EA580C)}.orange button{color:#EA580C}
+.box{background:#fff;border-radius:26px;padding:22px;margin:16px 0;box-shadow:0 10px 25px rgba(0,0,0,.07)}
+.hidden{display:none}.ageBtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ageBtns button{font-size:22px;padding:14px 26px;border-radius:20px;border:0;cursor:pointer;background:#111827;color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.lesson{font-size:21px;background:#FEF3C7;padding:16px;border-radius:16px;line-height:1.9}
+.btn{background:#7C3AED;color:#fff;border:0;padding:12px 20px;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer;margin:5px}
+.btn.green{background:#16A34A}.btn.blue2{background:#2563EB}.btn.orange2{background:#EA580C}.btn.pink{background:#DB2777}.btn.dark{background:#111827}
+input,select{width:100%;font-size:19px;padding:13px;border-radius:14px;border:2px solid #E5E7EB;margin:8px 0;font-family:inherit}
+.signBig{font-size:90px;text-align:center}.center{text-align:center}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:999}
+.star{position:fixed;font-size:34px;animation:fly 1.3s ease forwards;z-index:1000;pointer-events:none}
+@keyframes fly{to{transform:translateY(-200px) rotate(50deg);opacity:0}}
+.badge{background:#FEF3C7;padding:6px 12px;border-radius:
