@@ -3,114 +3,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نقدر الذكي | Nagdar Smart</title>
+<title>نقدر الذكي | للكبار والصغار</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#FFF8EE;color:#1F2937;line-height:1.7}
-body.big{font-size:19px} body.high{background:#fff;filter:contrast(1.15)}
-button{cursor:pointer;font-family:inherit;touch-action:manipulation}
+button{cursor:pointer;font-family:inherit}
 .top{background:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #eee;position:sticky;top:0;z-index:50}
 .logo{font-size:28px;font-weight:900}.logo b{color:#2563EB}.logo span{color:#F97316}
-.menu{display:flex;gap:6px;flex-wrap:wrap}.menu button{background:#FEF3C7;border:0;padding:7px 11px;border-radius:999px;font-weight:900;font-size:14px}
-.menu button.on{background:#F97316;color:#fff}
+.menu{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:800}
+.menu b{background:#FEF3C7;padding:6px 10px;border-radius:999px;cursor:pointer}
+.menu span{padding:6px 8px;cursor:pointer}
+.login{background:#1E40AF;color:#fff;border:0;padding:9px 16px;border-radius:999px;font-weight:900}
+.start{background:#F97316;color:#fff;border:0;padding:9px 16px;border-radius:999px;font-weight:900}
 .score{background:#FEF3C7;border:1px solid #FDE68A;padding:8px 12px;border-radius:999px;font-weight:900;font-size:14px}
-.access{display:flex;gap:6px;flex-wrap:wrap}.access button,.white-btn{background:#fff;border:1px solid #ddd;padding:8px 12px;border-radius:999px;font-weight:800}
-.page{max-width:1080px;margin:auto;padding:16px}
-.hero{text-align:center}.hero h1{font-size:44px;line-height:1.2;margin:10px 0}
+.page{max-width:1050px;margin:auto;padding:16px}
+.hero{text-align:center}
+.hero h1{font-size:48px;line-height:1.2;margin:10px 0}
 .c1{color:#2563EB}.c2{color:#22C55E}.c3{color:#F97316}.c4{color:#7C3AED}
-.hero p{font-size:19px}.kids{font-size:62px}
+.hero p{font-size:19px;line-height:1.8}
+.kids{font-size:70px}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 .blue-btn{background:#2563EB;color:#fff;border:0;padding:13px 22px;border-radius:999px;font-weight:900;font-size:16px}
-.white-btn{padding:13px 22px;font-size:16px}.orange-btn{background:#F97316;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:900}
-.features{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:13px;font-weight:800}.features span{background:#fff;padding:8px 12px;border-radius:999px}
-.age-switch{display:flex;gap:10px;justify-content:center;margin:16px 0}.age-switch button{padding:12px 22px;border-radius:999px;border:2px solid #FDE68A;background:#fff;font-weight:900;font-size:16px}
+.white-btn{background:#fff;border:1px solid #ddd;padding:13px 22px;border-radius:999px;font-weight:900;font-size:16px}
+.features{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:13px;font-weight:800}
+.features span{background:#fff;padding:8px 12px;border-radius:999px}
+.age-switch{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.age-switch button{padding:12px 22px;border-radius:999px;border:2px solid #FDE68A;background:#fff;font-weight:900;font-size:16px}
 .age-switch button.on{background:#F97316;color:#fff;border-color:#F97316}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px}
-.card{border-radius:28px;padding:22px 18px;color:#fff;text-align:center}.card.blue{background:#2563EB}.card.purple{background:#7C3AED}.card.orange{background:#F97316}
-.card h2{font-size:26px}.card p{line-height:1.8}
-.icon-box{background:#fff;width:150px;height:150px;border-radius:50%;margin:14px auto;display:flex;align-items:center;justify-content:center;font-size:72px;overflow:hidden}
+.card{border-radius:28px;padding:24px 18px;color:#fff;text-align:center}
+.card.blue{background:#2563EB}.card.purple{background:#7C3AED}.card.orange{background:#F97316}
+.card h2{font-size:28px;margin:8px 0}.card p{line-height:1.8;opacity:.95}
+.icon-box{background:#fff;width:170px;height:170px;border-radius:50%;margin:16px auto;display:flex;align-items:center;justify-content:center;font-size:80px;overflow:hidden}
 .icon-box img{width:100%;height:100%;object-fit:cover}
 .card button{background:#fff;border:0;width:100%;padding:14px;border-radius:999px;font-weight:900;font-size:18px}
 .blue button{color:#2563EB}.purple button{color:#7C3AED}.orange button{color:#F97316}
-.box{background:#fff;border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 5px 15px rgba(0,0,0,.04)}
-.box h2{text-align:center}
-.lesson{background:#FFFBEB;border:1px solid #FDE68A;padding:13px;border-radius:14px;margin:8px 0;cursor:pointer;font-weight:800;text-align:center}
-.lesson:hover{background:#FEF3C7}
-.big{width:100%;padding:14px;border:0;border-radius:14px;color:#fff;font-weight:800;font-size:17px;margin:8px 0}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin:8px 0;font-family:inherit}
 .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#fff;border-radius:20px;padding:16px;margin-top:18px}
-.mini div{font-size:13px;font-weight:800}.mini b{font-size:16px;display:block}
-.footer{background:#1E2A6B;color:#fff;border-radius:20px;padding:20px;margin-top:18px;text-align:center}.footer b{font-size:22px;color:#FDE68A}
+.mini div{font-size:13px;font-weight:800;line-height:1.6}.mini b{font-size:16px;display:block}
+.footer{background:#1E2A6B;color:#fff;border-radius:20px;padding:20px;margin-top:18px;text-align:center}
+.footer b{font-size:22px;color:#FDE68A}
 .footer button{background:#fff;border:0;padding:11px 18px;border-radius:999px;font-weight:900;margin-top:10px}
+.box{background:#fff;border-radius:20px;padding:18px;margin:16px 0;text-align:right;box-shadow:0 5px 15px rgba(0,0,0,.04)}
+.box h2{text-align:center}
+.lesson{background:#FFFBEB;border:1px solid #FDE68A;padding:14px;border-radius:14px;margin:8px 0;cursor:pointer;font-weight:800;text-align:center}
+.big{width:100%;padding:14px;border:0;border-radius:14px;color:#fff;font-weight:800;font-size:17px;margin:8px 0}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin:8px 0}
+.jana{width:180px;height:180px;object-fit:cover;border-radius:50%;border:4px solid #7C3AED;background:#EDE9FE}
+.jana.talking{animation:talk .6s infinite alternate}
+@keyframes talk{from{transform:rotate(-2deg)}to{transform:rotate(2deg) scale(1.05)}}
+#camVideo{width:100%;border-radius:14px;background:#000;transform:scaleX(-1)}
 .quiz button{display:block;width:100%;margin:8px 0;padding:13px;border:1px solid #eee;background:#fff;border-radius:12px;font-size:16px;font-weight:800}
-.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px}.letter{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px;text-align:center;cursor:pointer}.letter b{font-size:26px;display:block}
 .confetti{position:fixed;top:0;left:50%;font-size:28px;animation:fall 1.2s forwards;z-index:99;pointer-events:none}
 @keyframes fall{to{transform:translateY(300px) rotate(180deg);opacity:0}}
-.jana{width:190px;height:190px;object-fit:cover;border-radius:50%;border:5px solid #7C3AED;background:#EDE9FE}
-.jana.talking{animation:talk .6s infinite alternate}
-@keyframes talk{from{transform:rotate(-2deg) scale(1)}to{transform:rotate(2deg) scale(1.06)}}
-.jana-hands{font-size:52px;min-height:64px}.jana-text{font-size:26px;font-weight:900;line-height:1.7;min-height:80px;text-align:center}.jana-sub{color:#6B7280;font-weight:800;text-align:center}
-#camVideo{width:100%;max-width:420px;border-radius:14px;background:#000;transform:scaleX(-1);margin:auto;display:block}
-.voice-note{background:#FFFBEB;border:1px solid #FDE68A;padding:10px;border-radius:12px;font-size:13px;text-align:center}
-.tag{display:inline-block;background:#EDE9FE;color:#5B21B6;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:900;margin:2px}
-.badge{background:#FEF3C7;border:1px solid #FDE68A;padding:8px 12px;border-radius:999px;display:inline-block;margin:4px;font-weight:900}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.tabs button{background:#FFFBEB;border:1px solid #FDE68A;padding:9px 14px;border-radius:999px;font-weight:900}
-.tabs button.on{background:#7C3AED;color:#fff}
-@media(max-width:600px){.mini{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:34px}.jana{width:160px;height:160px}}
+@media(max-width:600px){.mini{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:36px}}
 </style>
 </head>
 <body>
-<div class="top">
-<div class="logo">نقدر <b>ال</b><span>ذكي</span> <span style="font-size:12px;color:#6B7280">Nagdar Smart</span></div>
-<div class="menu">
-<button class="on" onclick="showPage('home',this)">الرئيسية</button>
-<button onclick="showPage('about',this)">من نحن</button>
-<button onclick="showPage('activities',this)">أنشطتنا</button>
-<button onclick="showPage('lecturesPage',this)">المحاضرات</button>
-<button onclick="showPage('parents',this)">للأهل والمعلمين</button>
-<button onclick="showPage('storiesPage',this)">قصص نجاح</button>
-<button onclick="showPage('contact',this)">تواصل معنا</button>
-</div>
-<div class="score">⭐ <span id="starsTop">0</span> | 🏆 <span id="pointsTop">0</span> | 🎖️ <span id="levelTop">مستوى 1</span></div>
-<div class="access"><button onclick="toggleFont()">🔍 تكبير الخط</button><button onclick="toggleContrast()">◐ تباين عالي</button><button onclick="speak('أهلاً بيك في نقدر الذكي، معاً نقدر ونصنع الفرق')">🔊 اسمع</button></div>
-<div><button class="white-btn" onclick="showPage('profile')">👤 حسابي</button> <button class="orange-btn" onclick="scrollCards()">ابدأ الآن</button></div>
-</div>
-
-<div id="homePage" class="page">
-<div class="hero"><div class="kids">👦‍🦽 👧 🎧 🧑‍🦱</div>
+<div id="homePage">
+<div class="top"><div class="logo">نقدر <b>ال</b><span>ذكي</span></div><div class="menu"><b onclick="goHome()">الرئيسية</b><span onclick="goLectures()">محاضرات</span><span onclick="goLibrary()">المكتبة الصوتية</span><span onclick="goSign()">تعليم الإشارة</span><span onclick="goAssistant()">المساعد</span><span onclick="goParents()">للأهل</span></div><div class="score">⭐ <span id="starsTop">0</span> | 🏆 <span id="pointsTop">0</span></div><div><button class="login" onclick="goAssistant()">دخول</button> <button class="start" onclick="scrollCards()">ابدأ الآن</button></div></div>
+<div class="page"><div class="hero">
+<div class="kids">👦‍🦽 👧 🎧 🧑‍🦱</div>
 <h1>أهلاً بك في<br><span class="c1">ن</span><span class="c2">ق</span><span class="c3">د</span><span class="c4">ر</span> <span class="c1">ال</span><span class="c3">ذ</span><span class="c2">ك</span><span class="c4">ي</span></h1>
-<p><b>معاً، نقدر... ونصنع الفرق ♥</b><br>منصة تعليمية مرحة وآمنة للأطفال والكبار من ذوي الاحتياجات الخاصة<br>نتعلم، نلعب، ونتواصل... بطريقتنا الخاصة 💖</p>
-<div class="btns"><button class="blue-btn" onclick="scrollCards()">← استكشف الأنشطة</button><button class="white-btn" onclick="speak('أهلاً بيك في نقدر الذكي، منصة تعليمية مرحة وآمنة للأطفال والكبار، نتعلم ونلعب ونتواصل بطريقتنا الخاصة')">▶ اسمع الترحيب</button></div>
-<div class="features"><span>⭐ محتوى تفاعلي</span><span>💖 مناسب للجميع</span><span>✅ آمن وسهل</span><span>🤟 جني معاك</span></div>
+<p><b>منصة تعليمية مرحة وآمنة للأطفال والكبار من ذوي الاحتياجات الخاصة</b><br>نتعلم، نلعب، ونتواصل... بطريقتنا الخاصة 💖<br><b>معاً، نقدر... ونصنع الفرق ♥</b></p>
+<div class="btns"><button class="blue-btn" onclick="scrollCards()">← استكشف الأنشطة</button><button class="white-btn" onclick="speak('أهلاً بيك في نقدر الذكي')">▶ شاهد كيف نعمل</button></div>
+<div class="features"><span>⭐ محتوى تفاعلي ممتع</span><span>💖 مناسب للجميع</span><span>✅ آمن وسهل الاستخدام</span><span>🤟 جني معاك</span></div>
 <div class="age-switch"><button id="btnKid" class="on" onclick="setAge('kid')">👧 للصغار</button><button id="btnAdult" onclick="setAge('adult')">👨 للكبار</button></div>
-<p id="ageText" style="font-weight:900;text-align:center">انت اخترت: للصغار - دروس وألعاب سهلة وممتعة</p></div>
-
-<div class="grid" id="cards">
-<div class="card blue"><h2>أنا لا أرى 👁️</h2><p>تعلم بالصوت، حروف وأرقام ومحاضرات مسموعة</p><div class="icon-box">🎧👂</div><button onclick="go('blind')">← ابدأ الاستماع</button></div>
-<div class="card purple"><h2>أنا لا أسمع 🤟</h2><p>جني معاك بالإشارة والصور والكتابة الكبيرة</p><div class="icon-box"><img src="jani.jpg" alt="جني - مترجمة لغة الإشارة" onerror="this.style.display='none';this.parentElement.innerText='🤟'"></div><button onclick="go('deaf')">ابدأ مع جني →</button></div>
-<div class="card orange"><h2>أنا أتعلم بطريقة مختلفة 🧩</h2><p>ألعاب وتمارين بخطوات صغيرة تناسب إيقاعك</p><div class="icon-box">⭐🎮</div><button onclick="go('slow')">← ابدأ اللعب والتعلم</button></div>
+<p id="ageText" style="font-weight:900">انت اخترت: للصغار - دروس وألعاب سهلة وممتعة</p>
 </div>
-
-<div class="box"><h2>🎮 العب بسرعة واكسب نجمة</h2><p style="text-align:center"><b id="quizQ">إيه هو حرف الألف؟</b></p><div class="quiz" id="quizBox"></div><p id="quizRes" style="text-align:center;font-weight:900"></p><div style="text-align:center"><button class="white-btn" onclick="showPage('games')">🎮 كل الألعاب</button></div></div>
-<div class="box"><h2>🎓 محاضرات سريعة</h2><div id="homeLectures"></div><button class="big" style="background:#2563EB" onclick="showPage('lecturesPage')">📚 كل المحاضرات</button></div>
-<div class="box"><h2>🏆 شاراتك وتقدمك</h2><div id="badgesBox" style="text-align:center"></div><p style="text-align:center;color:#6B7280">النقاط بتتجمع بس لما تجاوب صح وتكمل النشاط، وبتتحفظ عندك</p><button class="white-btn" onclick="showPage('profile')">👤 شوف حسابي</button></div>
+<div class="grid" id="cards">
+<div class="card blue"><h2>أنا مش بشوف 👁️</h2><p>محتوى صوتي وتفاعلي يساعدك على التعلم والاستماع بكل سهولة</p><div class="icon-box">🎧👂</div><button onclick="go('blind')">← ابدأ الاستماع</button></div>
+<div class="card purple"><h2>أنا مش بسمع 🤟</h2><p>أنشطة مرئية ولغة إشارة وترجمة تساعدك على الفهم والتواصل</p><div class="icon-box"><img src="jani.jpg" alt="جني" onerror="this.style.display='none';this.parentElement.innerText='✋'"></div><button onclick="go('deaf')">ابدأ مع جني →</button></div>
+<div class="card orange"><h2>أنا بتعلم ببطء 🧩</h2><p>ألعاب وتمارين ممتعة بخطوات صغيرة تناسب إيقاعك الخاص</p><div class="icon-box">⭐🎮</div><button onclick="go('slow')">← ابدأ اللعب والتعلم</button></div>
+</div>
+<div class="box"><h2>🎮 العب بسرعة واكسب نجمة</h2><p style="text-align:center"><b id="quizQ">إيه هو حرف الألف؟</b></p><div class="quiz" id="quizBox"></div><p id="quizRes" style="text-align:center;font-weight:900"></p></div>
+<div class="box"><h2>🎓 محاضرات سريعة</h2><div id="homeLectures"></div><button class="big" style="background:#2563EB" onclick="goLectures()">📚 كل المحاضرات</button></div>
 <div class="mini"><div>👥<b>للكبار والصغار</b>أنشطة تناسب الجميع</div><div>📈<b>تقدم واضح</b>متابعة تطورك</div><div>💖<b>دعم دائم</b>مع مرشدين</div><div>😊<b>تعلم باللعب</b>أنشطة ممتعة</div></div>
 <div class="footer"><b>معاً، نقدر... ونصنع الفرق ♥</b><br>لأن كل إنسان لديه قدرة تستحق أن تُكتشف وتُنمى<br><button onclick="scrollCards()">💜 انضم إلينا الآن</button></div>
 </div>
-
+</div>
 <div class="page" id="pathPage" style="display:none">
 <button onclick="goHome()" style="padding:10px 16px;border-radius:12px;border:1px solid #ddd;background:#fff;font-weight:800">⬅ رجوع للرئيسية</button>
 <h1 id="pathTitle" style="text-align:center"></h1><p style="text-align:center;font-size:18px" id="pathDesc"></p>
-
-<div class="box" id="janaBox" style="display:none">
+<div class="box" id="janaBox" style="display:none;text-align:center">
 <h2>🤟 صديقتك جني - المترجم بتاعك</h2>
-<div style="text-align:center"><img id="janaImg" src="jani.jpg" class="jana" alt="جني" onerror="this.style.display='none'"><div class="jana-hands" id="hands">👋 🤟</div><div class="jana-text" id="janaText">أهلاً بيك، أنا جني. موجودة هنا علشان أساعدك، وهنفهم بعض براحتنا</div><div class="jana-sub" id="janaSub">دوس على سؤال، أو اكتب سؤالك، أو افتح الكاميرا ووريني إشارتك</div></div><br>
-<div style="background:#111827;color:#fff;border-radius:16px;padding:14px;text-align:center"><h3 style="margin-top:0">📷 كاميرتك - وريني إشارتك</h3><video id="camVideo" autoplay playsinline style="display:none"></video><p id="camStatus">الكاميرا مقفولة، دوس على الزرار عشان أشوفك</p><button class="big" style="background:#7C3AED" onclick="openCam()">📷 افتح الكاميرا عشان أشوفك</button><button class="big" style="background:#333" onclick="closeCam()">❌ اقفل الكاميرا</button><p style="font-size:13px;color:#9CA3AF">المعالجة على جهازك فقط. لا يتم تسجيل أو حفظ أي فيديو أو صورة بدون موافقتك. الكاميرا بتتقفل لوحدها لما تخرج من القسم.</p></div><br>
+<img id="janaImg" src="jani.jpg" class="jana" alt="جني" onerror="this.style.display='none'">
+<div style="font-size:38px" id="hands">👋 🤟</div>
+<div id="janaText" style="font-size:24px;font-weight:900;line-height:1.7">أهلاً بيك! أنا جني، موجودة هنا علشان أساعدك، وهنفهم بعض براحتنا</div>
+<div id="janaSub" style="color:#6B7280;font-weight:800">دوس على سؤال من تحت، أو اكتب سؤالك، أو افتح الكاميرا ووريني إشارتك</div><br>
+<video id="camVideo" autoplay playsinline style="display:none"></video>
+<p id="camStatus">الكاميرا مقفولة</p>
+<button class="big" style="background:#7C3AED" onclick="openCam()">📷 افتح الكاميرا عشان أشوفك</button>
+<button class="big" style="background:#333" onclick="closeCam()">❌ اقفل الكاميرا</button>
+<p style="font-size:13px;color:#6B7280">الكاميرا على جهازك بس، مش بتتسجل ولا بتتبعت لحد</p>
 <input id="q" placeholder="اكتب سؤالك... مثال: أنا جعان">
 <button class="big" style="background:#7C3AED" onclick="askJana()">اسأل جني بالإشارة</button>
-<button class="big" style="background:#059669" onclick="startMic()">🎤 اتكلم مع جني - الكلام يتحول لإشارة</button>
-<p id="micOut" style="font-weight:900;text-align:center"></p>
-<div class="voice-note">🔊 الرد الأساسي هنا هو <b>إشارة + كتابة كبيرة</b>. الصوت زرار اختياري للي جنبك بيسمع زي ماما أو المدرس. <button onclick="speak(document.getElementById('janaText').innerText)" style="border:0;background:#F97316;color:#fff;padding:6px 12px;border-radius:999px;font-weight:900">🔊 اسمع الرد</button> <button onclick="stopSpeak()" style="border:0;background:#fff;padding:6px 12px;border-radius:999px;font-weight:900">⏹️ وقف الصوت</button></div><br>
+<button class="big" style="background:#059669" onclick="startMic()">🎤 اتكلم مع جني</button>
+<p id="micOut" style="font-weight:900"></p>
+<p style="background:#FFFBEB;border:1px solid #FDE68A;padding:10px;border-radius:12px;font-size:13px">الرد الأساسي: <b>إشارة + كتابة كبيرة</b>. الصوت اختياري. <button onclick="speak(document.getElementById('janaText').innerText)" style="border:0;background:#F97316;color:#fff;padding:6px 12px;border-radius:999px;font-weight:900">🔊 اسمع الرد</button></p>
 <div class="lesson" onclick="askPreset('أنا فين؟')">📍 أنا فين؟</div>
 <div class="lesson" onclick="askPreset('عايز أروح الحمام')">🚽 عايز الحمام</div>
 <div class="lesson" onclick="askPreset('أنا جعان')">🍎 أنا جعان</div>
@@ -119,52 +108,68 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radiu
 <div class="lesson" onclick="askPreset('علمني حرف الألف')">📖 علمني حرف الألف</div>
 <div class="lesson" onclick="askPreset('أنا زعلان')">❤️ أنا زعلان</div>
 <div class="lesson" onclick="askPreset('شكرا')">🙏 شكرا</div>
-<h2 style="text-align:center">📖 قاموس لغة الإشارة المصرية</h2>
-<div class="tabs" id="dictTabs"></div>
-<input id="dictSearch" placeholder="🔍 دور في القاموس... مثال: شكرا، أهلاً" oninput="renderDict()">
+<h2>📖 قاموس لغة الإشارة</h2>
+<input id="dictSearch" placeholder="🔍 دور... مثال: شكرا" oninput="renderDict()">
 <div id="dictBox"></div>
-<p style="font-size:13px;color:#6B7280;text-align:center">القاموس للتعلم فقط. الإشارات الحقيقية لازم يراجعها مختص في لغة الإشارة المصرية.</p>
 </div>
-
-<div class="box"><h2>📖 الدروس</h2><div id="lessons"></div><p id="lessonOut" style="font-weight:900"></p><button class="big" style="background:#2563EB" onclick="speak(document.getElementById('lessonOut').innerText||'اختار درس')">🔊 اسمع الدرس</button><button class="big" style="background:#059669" onclick="replayLesson()">🔁 أعد الشرح تاني</button></div>
+<div class="box"><h2>📖 الدروس</h2><div id="lessons"></div><p id="lessonOut" style="font-weight:900"></p><button class="big" style="background:#2563EB" onclick="speak(document.getElementById('lessonOut').innerText||'اختار درس')">🔊 اسمع الدرس</button></div>
 <div class="box"><h2>🎓 محاضرات</h2><div id="pathLectures"></div><p id="lectureOut" style="font-weight:900"></p></div>
 <div class="box"><h2>🏠 مهارات الحياة</h2><div id="skills"></div><p id="skillOut" style="font-weight:900"></p></div>
 <div class="box"><h2>🎮 لعبة سريعة</h2><div id="gameBox"></div><p id="gameOut" style="font-weight:900"></p></div>
-<div class="box"><h2>🛡️ حماية + ثقة + شغل</h2><p>لو حد تنمر عليك: قول لا، امشي، واحكي لحد كبير بتثق فيه.<br>انت قوي وشاطر، وغلطك مش عيب.<br>لما تكبر ممكن تشتغل على النت: رسم، كتابة، ترجمة.</p></div>
 </div>
-
 <div class="page" id="otherPage" style="display:none">
 <button onclick="goHome()" style="padding:10px 16px;border-radius:12px;border:1px solid #ddd;background:#fff;font-weight:800">⬅ رجوع للرئيسية</button>
 <div id="otherContent"></div>
 </div>
-
 <script>
-/* ===== حفظ التقدم - LocalStorage فقط، مش حساب حقيقي ===== */
-var points=0,stars=0,age='kid',doneLessons=[],lastLesson='';
-try{points=parseInt(localStorage.getItem('naqdar_points')||0);stars=parseInt(localStorage.getItem('naqdar_stars')||0);doneLessons=JSON.parse(localStorage.getItem('naqdar_done')||'[]');}catch(e){}
-function updateScore(){document.getElementById('pointsTop').innerText=points;document.getElementById('starsTop').innerText=stars;document.getElementById('levelTop').innerText='مستوى '+(1+Math.floor(points/10));try{localStorage.setItem('naqdar_points',points);localStorage.setItem('naqdar_stars',stars);localStorage.setItem('naqdar_done',JSON.stringify(doneLessons));}catch(e){}renderBadges();}
-function renderBadges(){var b='';if(stars>=1)b+='<span class="badge">🌟 أول نجمة</span>';if(stars>=5)b+='<span class="badge">🏆 بطل 5 نجوم</span>';if(doneLessons.length>=3)b+='<span class="badge">📚 خلص 3 دروس</span>';if(points>=20)b+='<span class="badge">💎 نجم ماسي</span>';var el=document.getElementById('badgesBox');if(el)el.innerHTML=b||'لسه مفيش شارات، يلا العب واكسب';}
+var points=0,stars=0,age='kid';
+try{points=parseInt(localStorage.getItem('naqdar_points')||0);stars=parseInt(localStorage.getItem('naqdar_stars')||0);}catch(e){}
+function updateScore(){document.getElementById('pointsTop').innerText=points;document.getElementById('starsTop').innerText=stars;try{localStorage.setItem('naqdar_points',points);localStorage.setItem('naqdar_stars',stars);}catch(e){}}
 updateScore();
-/* ===== الصوت الحنون - بديل مؤقت بصوت عربي من المتصفح ===== */
-/* الصوت الحقيقي بصوتك يحتاج خدمة مرخصة + موافقتك قبل أي إرسال. تسجيل واحد مش كافي. */
 var janaVoice=null;
 function pickVoice(){try{var vs=speechSynthesis.getVoices();janaVoice=vs.find(function(v){return v.lang&&v.lang.startsWith('ar')})||null;}catch(e){}}
 if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickVoice;pickVoice();}
 function speak(t){if(!t)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/\./g,'... '));u.lang='ar-EG';u.rate=0.88;u.pitch=1.08;if(janaVoice)u.voice=janaVoice;speechSynthesis.speak(u);}catch(e){}}
-function stopSpeak(){try{speechSynthesis.cancel();}catch(e){}}
 function confetti(){for(var i=0;i<10;i++){var c=document.createElement('div');c.className='confetti';c.innerText=['🎉','⭐','💛','🎈'][i%4];c.style.left=(15+Math.random()*70)+'%';document.body.appendChild(c);setTimeout((function(el){return function(){el.remove()}})(c),1300);}}
 function addStar(){points++;stars++;updateScore();confetti();}
 function scrollCards(){document.getElementById('cards').scrollIntoView({behavior:'smooth'});}
 function goHome(){document.getElementById('homePage').style.display='block';document.getElementById('pathPage').style.display='none';document.getElementById('otherPage').style.display='none';closeCam();window.scrollTo(0,0);}
-function toggleFont(){document.body.classList.toggle('big');}
-function toggleContrast(){document.body.classList.toggle('high');}
-function setAge(a){age=a;document.getElementById('btnKid').className=a=='kid'?'on':'';document.getElementById('btnAdult').className=a=='adult'?'on':'';document.getElementById('ageText').innerText=a=='kid'?'انت اخترت: للصغار - دروس وألعاب سهلة وممتعة':'انت اخترت: للكبار - محاضرات ومهارات وشغل على النت';renderHomeLectures();speak(a=='kid'?'يلا نلعب ونتعلم، براحتك':'أهلاً بيك، محاضرات الكبار جاهزة');}
-/* ===== الصفحات ===== */
-function showPage(p,btn){if(btn){document.querySelectorAll('.menu button').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');}
-if(p=='home'){goHome();return;}
-var html='';
-if(p=='about')html='<div class="box"><h2>من نحن</h2><p><b>نقدر الذكي</b> منصة تعليمية إنسانية للأطفال والكبار من ذوي الاحتياجات الخاصة. هدفنا: كل شخص يتعلم بطريقته، ويتواصل، ويكون مستقل.</p><p><b>أهدافنا:</b> تعلم ممتع، تواصل بلغة الإشارة مع جني، صوت حنون، محاضرات مفيدة، دعم الأهل والمعلمين.</p><button class="big" style="background:#2563EB" onclick="speak(\'نقدر الذكي منصة تعليمية إنسانية، هدفنا كل شخص يتعلم بطريقته\')">🔊 اسمع من نحن</button></div>';
-if(p=='activities')html='<div class="box"><h2>🎯 أنشطتنا</h2><div class="lesson" onclick="go(\'blind\')">👁️ أنا لا أرى - تعلم بالصوت</div><div class="lesson" onclick="go(\'deaf\')">🤟 أنا لا أسمع - جني والإشارة</div><div class="lesson" onclick="go(\'slow\')">🧩 أتعلم بطريقة مختلفة - ألعاب</div><div class="lesson" onclick="showPage(\'lecturesPage\')">🎓 محاضرات</div><div class="lesson" onclick="showPage(\'games\')">🎮 ألعاب</div></div>';
-if(p=='lecturesPage')html='<div class="box"><h2>🎓 كل المحاضرات</h2><div class="tabs" id="lecTabs"></div><input placeholder="🔍 دور في المحاضرات..." oninput="filterLectures(this.value)"><div id="allLectures"></div></div>';
-if(p=='games')html='<div class="box"><h2>🎮 الألعاب والاختبارات</h2><p style="text-align:center">اختار لعبة:</p><button class="big" style="background:#2563EB" onclick="startGame(\'quiz\')">❓ أسئلة اختيار من متعدد</button><button class="big" style="background:#7C3AED" onclick="startGame(\'tf\')">✅ صح وخطأ</button><button class="big" style="background:#F97316" onclick="startGame(\'match\')">🧩 مطابقة الصورة بالكلمة</button><button class="big" style="background:#059669" onclick="startGame(\'order\')">🔢 ترتيب الأرقام</button><button class="big" style="background:#DC2626" onclick="startGame(\'memory\')">🧠 لعبة الذاكرة</button><div id="gameArea"></div><p id="gameResult" style="font-weight:900;text-align:center"></p></div>';
-if(p=='parents')html='<div class="box"><h2>👨‍👩‍👧 للأهل والمعلمين</h2><h3>1. دعم الطفل في البيت</h3><p>شجع، ومتقارنش بحد. كل طفل ليه سرعته. احتفل بأي خطوة صغيرة.</p><h3>2. أساليب تعليم مناسبة</h3><p>خطوات صغيرة، صور، تكرار بهدوء، وبدون زعيق. لو تعب، ريحوا شوية وارجعوا.</p><h3>3. التواصل</h3><p>بص في عينه، اتكلم بهدوء، واسمعه للآخر. مع اللي مش بيسمع: إشارة + كتابة + صبر.</p><h3>4. أنشطة منزلية</h3><p>ر
+function setAge(a){age=a;document.getElementById('btnKid').className=a=='kid'?'on':'';document.getElementById('btnAdult').className=a=='adult'?'on':'';document.getElementById('ageText').innerText=a=='kid'?'انت اخترت: للصغار - دروس وألعاب سهلة وممتعة':'انت اخترت: للكبار - محاضرات ومهارات وشغل على النت';renderHomeLectures();}
+var lecturesKid=[{title:'محاضرة 1: الحروف باللعب',text:'حرف الألف، أ زي أسد، ب زي بطة، ت زي تفاح.'},{title:'محاضرة 2: الأرقام بالأغاني',text:'واحد تفاحة، اتنين موزة، تلاتة برتقالة.'},{title:'محاضرة 3: أنا بحب نفسي',text:'أنا شاطر، أنا جميل، أنا أقدر أتعلم أي حاجة.'}];
+var lecturesAdult=[{title:'محاضرة 1: إزاي تشتغل على النت',text:'ممكن ترسم وتبيع رسمك، أو تكتب قصص، أو تترجم.'},{title:'محاضرة 2: الثقة بالنفس',text:'غلطك مش عيب. كل مرة تحاول فيها انت بتقوى.'},{title:'محاضرة 3: التواصل مع الناس',text:'بص في عين اللي بتكلمه، ابتسم، وقول أهلاً بوضوح.'}];
+var stories=[{title:'قصة الأسد الشجاع 🦁',text:'كان فيه أسد صغير بيخاف، بس جرب وقال أنا أقدر، وبقى شجاع.'},{title:'قصة الأرقام المرحة 🔢',text:'واحد تفاحة، اتنين موزة، تلاتة برتقالة.'},{title:'قصة لا للتنمر 🛡️',text:'لو حد ضايقك، قول لا، امشي، واحكي لحد كبير.'}];
+var allLectures=[{title:'فهم المشاعر',cat:'صحة نفسية',text:'المشاعر زي فرحان وزعلان. لو زعلان قول أنا زعلان.'},{title:'الثقة بالنفس',cat:'صحة نفسية',text:'انت شاطر. غلطك مش عيب. قول أنا أقدر.'},{title:'التعامل مع التنمر',cat:'صحة نفسية',text:'التنمر غلط. قول لا، امشي، واحكي لحد كبير.'},{title:'تكوين الصداقات',cat:'تواصل',text:'الصداقة بتبدأ بابتسامة. قول تحب نلعب سوا؟'},{title:'النظافة الشخصية',cat:'حياة',text:'اغسل إيدك قبل الأكل وبعد الحمام.'},{title:'التعامل مع النقود',cat:'حياة',text:'اعرف السعر، ادفع بالراحة، وخد الباقي.'},{title:'استخدام الإنترنت بأمان',cat:'تكنولوجيا',text:'متديش اسمك لحد غريب.'},{title:'تعلم القراءة',cat:'تعليم',text:'القراءة بتبدأ بالحروف، بعدين الكلمات.'},{title:'الحساب البسيط',cat:'تعليم',text:'الجمع يعني نجمع: 2+1=3.'}];
+function renderHomeLectures(){var list=age=='kid'?lecturesKid:lecturesAdult;var h='';for(var i=0;i<list.length;i++){h+='<div class="lesson" onclick="playLecture('+i+',\''+(age=='kid'?'kid':'adult')+'\')">🎓 '+list[i].title+'</div>';}document.getElementById('homeLectures').innerHTML=h;var p=document.getElementById('pathLectures');if(p)p.innerHTML=h;}
+function playLecture(i,typ){var list=typ=='kid'?lecturesKid:lecturesAdult;document.getElementById('lectureOut').innerText=list[i].text;addStar();speak(list[i].text);}
+renderHomeLectures();
+var quizData=[{q:'إيه هو حرف الألف؟',opts:['أ - زي أسد','ب - زي بطة','ت - زي تفاح'],ans:0},{q:'كم عدد التفاحات؟ 🍎🍎',opts:['واحدة','اتنين','تلاتة'],ans:1},{q:'إيه لون الشمس؟',opts:['أزرق','أصفر','أخضر'],ans:1}];
+var quizIndex=0;
+function renderQuiz(){var d=quizData[quizIndex];document.getElementById('quizQ').innerText=d.q;var h='';for(var i=0;i<d.opts.length;i++){h+='<button onclick="checkQuiz('+i+')">'+d.opts[i]+'</button>';}document.getElementById('quizBox').innerHTML=h;document.getElementById('quizRes').innerText='';}
+function checkQuiz(i){if(i==quizData[quizIndex].ans){document.getElementById('quizRes').innerText='برافو يا بطل! كسبت نجمة ⭐';addStar();speak('برافو عليك يا بطل');quizIndex=(quizIndex+1)%quizData.length;setTimeout(renderQuiz,1200);}else{document.getElementById('quizRes').innerText='حاول تاني، انت تقدر!';}}
+renderQuiz();
+function go(type){document.getElementById('homePage').style.display='none';document.getElementById('otherPage').style.display='none';document.getElementById('pathPage').style.display='block';document.getElementById('janaBox').style.display='none';var t=document.getElementById('pathTitle');var d=document.getElementById('pathDesc');var lessons=document.getElementById('lessons');var skills=document.getElementById('skills');var game=document.getElementById('gameBox');if(type=='blind'){t.innerText='أنا مش بشوف';d.innerText='هنتعلم بالصوت واللمس.';speak('أنا معاك يا بطل');lessons.innerHTML='<div class="lesson" onclick="showL(0)">أ - حروف بالصوت</div><div class="lesson" onclick="showL(1)">1 - أرقام بالصوت</div>';skills.innerHTML='<div class="lesson" onclick="showS(0)">📱 موبايل</div><div class="lesson" onclick="showS(1)">🚶 مشي</div>';}if(type=='deaf'){t.innerText='أنا مش بسمع';d.innerText='هنتعلم بالإشارة والصور والكتابة الكبيرة.';document.getElementById('janaBox').style.display='block';renderDict();setTimeout(function(){talkJana('👋 🤟 😊','أهلاً بيك يا بطل! أنا جني، موجودة هنا علشان أساعدك','أنا معاك')},400);confetti();lessons.innerHTML='<div class="lesson" onclick="showL(3)">أ - حروف بالإشارة</div><div class="lesson" onclick="showL(4)">1 - أرقام بالإشارة</div>';skills.innerHTML='<div class="lesson" onclick="showS(2)">🗣️ كلام مع الناس</div><div class="lesson" onclick="showS(3)">🆘 طلب مساعدة</div>';}if(type=='slow'){t.innerText='أنا بتعلم ببطء';d.innerText='هنلعب ونتعلم بالصور والألعاب، براحتك خالص.';confetti();speak('برافو يا بطل');lessons.innerHTML='<div class="lesson" onclick="showL(5)">أ - حروف بالصور</div><div class="lesson" onclick="showL(6)">1 - أرقام بالألعاب</div>';skills.innerHTML='<div class="lesson" onclick="showS(4)">👕 لبس</div><div class="lesson" onclick="showS(5)">🧼 غسيل</div>';}game.innerHTML='<button class="big" style="background:#059669" onclick="playGame()">🎲 العب واكسب نجمة</button>';renderHomeLectures();window.scrollTo(0,0);}
+var lessonTexts=['حرف الألف، أ زي أسد','رقم واحد، واحد','لو عايز تشتري حاجة، قول اسمها','أ، ارفع ايدك واعمل شكل الألف','واحد، ارفع صباع واحد','أ زي أسد، ب زي بطة','واحد تفاحة، اتنين تفاحتين'];
+var skillTexts=['امسك الموبايل بايدك الاتنين','امشي بالراحة','لو عايز تكلم حد، بصله وابتسم','لو احتجت مساعدة، ارفع ايدك','اللبس، البس التيشيرت الأول','الغسيل، اغسل ايدك بالميه والصابون'];
+function showL(i){document.getElementById('lessonOut').innerText=lessonTexts[i];addStar();speak(lessonTexts[i]);}
+function showS(i){document.getElementById('skillOut').innerText=skillTexts[i];addStar();speak(skillTexts[i]);}
+function playGame(){var m='برافو! كسبت نجمة، انت بطل';document.getElementById('gameOut').innerText=m;addStar();speak(m);}
+var signerAnswers=[{keys:['فين'],hands:'📍 👉 🏠',text:'انت في موقع نقدر الذكي، في بيتك، وانت في أمان',sub:'أنا معاك'},{keys:['حمام'],hands:'🚽 👉 🚶',text:'الحمام هناك، امشي بالراحة',sub:'امشي بالراحة'},{keys:['جعان'],hands:'🍎 🤲',text:'انت جعان؟ يلا ناكل تفاحة جميلة',sub:'كل بالراحة'},{keys:['مساعدة'],hands:'🆘 🤝',text:'أنا معاك، متخافش، قولي محتاج إيه',sub:'أنا جنبك'},{keys:['العب','لعب'],hands:'🎮 🧩',text:'يلا نلعب! دوس على لعبة',sub:'اللعب جميل'},{keys:['ألف'],hands:'📖 ✋',text:'حرف الألف، أ زي أسد',sub:'أ - أسد'},{keys:['زعلان'],hands:'🤗 ❤️',text:'مفيش مشكلة، خد نفس عميق، أنا معاك',sub:'أنا جنبك'},{keys:['شكرا'],hands:'🙏 ❤️',text:'العفو يا بطل',sub:'أي وقت'},{keys:['اهلا','سلام'],hands:'👋 😊',text:'أهلاً بيك يا بطل!',sub:'أهلاً أهلاً'}];
+function talkJana(hands,text,sub){var img=document.getElementById('janaImg');if(img)img.classList.add('talking');document.getElementById('hands').innerText=hands;document.getElementById('janaText').innerText=text;document.getElementById('janaSub').innerText=sub||'';setTimeout(function(){if(img)img.classList.remove('talking');},3000);}
+function askPreset(t){document.getElementById('q').value=t;askJana();}
+function askJana(){var q=document.getElementById('q').value||'';if(!q){talkJana('👋 🤟','اكتب سؤالك أو دوس على سؤال','أنا مستنياك');return;}var found=null;for(var i=0;i<signerAnswers.length;i++){for(var k=0;k<signerAnswers[i].keys.length;k++){if(q.indexOf(signerAnswers[i].keys[k])>-1){found=signerAnswers[i];break;}}if(found)break;}if(found)talkJana(found.hands,found.text,found.sub);else talkJana('🤟 📖','فهمتك، جرب سؤال من اللي تحت','جرب تاني');addStar();}
+var stream=null;
+async function openCam(){try{stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});var v=document.getElementById('camVideo');v.srcObject=stream;v.style.display='block';document.getElementById('camStatus').innerText='أنا شايفاك دلوقتي!';talkJana('👋 🤟','أنا شايفاك دلوقتي! وريني إشارتك','شايفاك');}catch(e){alert('دوس سماح Allow للكاميرا');}}
+function closeCam(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null;}var v=document.getElementById('camVideo');if(v)v.style.display='none';}
+function startMic(){try{var R=new (window.SpeechRecognition||window.webkitSpeechRecognition)();R.lang='ar-EG';R.onresult=function(e){var txt=e.results[0][0].transcript;document.getElementById('q').value=txt;document.getElementById('micOut').innerText='سمعتك: '+txt;askJana();};R.start();}catch(e){document.getElementById('micOut').innerText='الميكروفون مش متاح، اكتب سؤالك';}}
+var dict=[{name:'أهلاً',cat:'تحيات',hands:'👋',desc:'ارفع إيدك وحركها'},{name:'شكراً',cat:'تحيات',hands:'🙏',desc:'حط إيدك على صدرك'},{name:'أنا جعان',cat:'طعام',hands:'🍎 🤲',desc:'حط إيدك على بطنك'},{name:'أنا محتاج مساعدة',cat:'مساعدة',hands:'🆘 🤝',desc:'ارفع إيدك'},{name:'أنا بحبك',cat:'مشاعر',hands:'❤️ 🤟',desc:'حط إيدك على قلبك'},{name:'مدرسة',cat:'مدرسة',hands:'🏫 📖',desc:'إشارة المدرسة'},{name:'بيت',cat:'أماكن',hands:'🏠 👉',desc:'شكل البيت'},{name:'ماما',cat:'أسرة',hands:'👩 ❤️',desc:'إشارة ماما'}];
+function renderDict(){var q=(document.getElementById('dictSearch').value||'').trim();var h='';for(var i=0;i<dict.length;i++){if(q&&dict[i].name.indexOf(q)==-1)continue;h+='<div class="lesson" onclick="talkJana(\''+dict[i].hands+'\',\''+dict[i].name+' - '+dict[i].desc+'\',\''+dict[i].cat+'\')">'+dict[i].hands+' '+dict[i].name+'</div>';}document.getElementById('dictBox').innerHTML=h||'مفيش نتيجة';}
+function showOther(html){document.getElementById('homePage').style.display='none';document.getElementById('pathPage').style.display='none';document.getElementById('otherPage').style.display='block';document.getElementById('otherContent').innerHTML=html;closeCam();window.scrollTo(0,0);}
+function goLectures(){var h='<div class="box"><h2>🎓 المحاضرات</h2>';for(var i=0;i<allLectures.length;i++){h+='<div class="box"><h3>'+allLectures[i].title+'</h3><p>'+allLectures[i].text+'</p><button class="big" style="background:#2563EB" onclick="speak(\''+allLectures[i].text+'\')">🔊 اسمع</button></div>';}h+='</div>';showOther(h);}
+function goLibrary(){var h='<div class="box"><h2>📚 المكتبة الصوتية</h2>';for(var i=0;i<stories.length;i++){h+='<div class="box"><h3>'+stories[i].title+'</h3><p>'+stories[i].text+'</p><button class="big" style="background:#059669" onclick="speak(\''+stories[i].text+'\')">🔊 اسمع</button></div>';}h+='</div>';showOther(h);}
+function goSign(){var letters=['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','هـ','و','ي'];var h='<div class="box"><h2>✋ تعليم الإشارة</h2>';for(var i=0;i<letters.length;i++){h+='<div class="lesson" onclick="speak(\'حرف '+letters[i]+'\')">حرف '+letters[i]+' 🤟</div>';}h+='</div>';showOther(h);}
+function goAssistant(){var h='<div class="box"><h2>🤖 المساعد - جني</h2><p>اسأل جني أي سؤال</p><input id="askInp" placeholder="اكتب سؤالك..."><button class="big" style="background:#F97316" onclick="askBot()">اسأل جني</button><p id="botOut" style="font-weight:900">أنا هنا أساعدك يا بطل!</p><button class="big" style="background:#7C3AED" onclick="go(\'deaf\')">🤟 روح لجني والكاميرا</button></div>';showOther(h);}
+function goParents(){var h='<div class="box"><h2>👨‍👩‍👧 للأهل والمعلمين</h2><p>شجع، ومتقارنش بحد. كل طفل ليه سرعته.</p><p>مع اللي مش بيسمع: إشارة + كتابة + صبر.</p><p>أنشطة: رتب أوضتك سوا، عد الفاكهة، احكي قصة.</p></div>';showOther(h);}
+function askBot(){var q=document.getElementById('askInp').value||'';var a='أنا هنا أساعدك يا بطل';if(q.indexOf('ألف')>-1)a='حرف الألف، أ زي أسد';else if(q.indexOf('مساعدة')>-1)a='أنا معاك، قولي محتاج إيه';document.getElementById('botOut').innerText=a;speak(a);}
+</script>
+</body>
+</html>
