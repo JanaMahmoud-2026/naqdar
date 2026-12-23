@@ -18,17 +18,12 @@ header{background:#fff;border-bottom:1px solid #FDE68A;padding:14px 16px;positio
 .btn.purple{background:#7C3AED;color:#fff;border-color:#7C3AED}
 .btn.green{background:#059669;color:#fff;border-color:#059669}
 main{max-width:1100px;margin:auto;padding:18px 14px 60px}
-.hero{text-align:center;padding:10px 10px 20px}
-.hero .sun{font-size:70px}
-.hero h1{font-size:38px;margin:10px 0 5px}.hero h1 span{color:#F97316}
-.hero p{color:#6B7280;line-height:1.9;font-size:18px}
+.hero{text-align:center;padding:10px}.hero .sun{font-size:70px}.hero h1{font-size:38px;margin:10px 0 5px}.hero h1 span{color:#F97316}.hero p{color:#6B7280;line-height:1.9;font-size:18px}
 section{display:none}section.active{display:block}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:20px}
-.card{background:#fff;border:1px solid #FDE68A;border-radius:26px;padding:26px 20px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.05);cursor:pointer;transition:.2s}
-.card:active{transform:scale(1.03)}
+.card{background:#fff;border:1px solid #FDE68A;border-radius:26px;padding:26px 20px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.05);cursor:pointer}
 .card.blue{border-top:10px solid #2563EB}.card.purple{border-top:10px solid #7C3AED}.card.orange{border-top:10px solid #F97316}
-.emoji{font-size:70px}.card h2{font-size:24px;margin:12px 0 6px}.card p{color:#6B7280;line-height:1.8}
-.card .btn{width:100%;padding:13px;font-size:17px;margin-top:14px;border-radius:14px}
+.emoji{font-size:70px}.card h2{font-size:24px}.card p{color:#6B7280;line-height:1.8}.card .btn{width:100%;padding:13px;font-size:17px;margin-top:14px;border-radius:14px}
 .box{background:#fff;border:1px solid #FDE68A;border-radius:20px;padding:18px;margin-top:14px}
 .box h2{margin-top:0}.box p,.box li{line-height:1.9}
 input,select{width:100%;padding:12px;border:1px solid #E5E7EB;border-radius:12px;font-size:16px;margin:8px 0}
@@ -40,6 +35,13 @@ input,select{width:100%;padding:12px;border:1px solid #E5E7EB;border-radius:12px
 .letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px}
 .letter{background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:14px;text-align:center;cursor:pointer}
 .letter b{font-size:28px;display:block}
+.signer{background:#F5F3FF;border:2px solid #7C3AED;border-radius:22px;padding:20px;text-align:center;margin-top:14px}
+.jana-img{width:180px;height:180px;object-fit:cover;border-radius:50%;border:4px solid #7C3AED;animation:talk 1s infinite alternate}
+@keyframes talk{from{transform:rotate(-2deg) scale(1)}to{transform:rotate(2deg) scale(1.05)}}
+.jana-img.stop{animation:none}
+.signer-text{font-size:26px;font-weight:900;line-height:1.8;min-height:70px}
+.camera-box{background:#111827;border-radius:20px;padding:14px;text-align:center;margin-top:14px;color:#fff}
+#camVideo{width:100%;max-width:420px;border-radius:16px;background:#000;transform:scaleX(-1)}
 .confetti{position:fixed;top:0;left:50%;font-size:30px;animation:fall 1.2s forwards;z-index:99;pointer-events:none}
 @keyframes fall{to{transform:translateY(300px) rotate(180deg);opacity:0}}
 .dark{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:900;text-align:center;padding:20px}
@@ -50,7 +52,7 @@ input,select{width:100%;padding:12px;border:1px solid #E5E7EB;border-radius:12px
 <header><div class="top"><div class="logo">نقدر <span>الذكي</span></div><div class="points">⭐ <span id="starsCount">0</span> | 🏆 <span id="pointsCount">0</span></div><div class="topbtns"><button onclick="show('home')">🏠 الرئيسية</button><button onclick="show('assistant')">🤖 المساعد</button><button onclick="show('translate')">🤟 المترجم</button><button onclick="show('sign')">✋ تعليم الإشارة</button><button onclick="show('library')">📚 مكتبة المكفوفين</button></div></div></header>
 <main>
 <section id="home" class="active">
-<div class="hero"><div class="sun">☀️</div><h1>أهلاً بيك في <span>نقدر الذكي</span></h1><p>اختار طريقك، ويلا نتعلم ونلعب سوا<br>أنت تقدر، وكلنا معاك</p><button class="btn primary" onclick="speak('أهلاً بيك يا بطل، في نقدر الذكي. أنا فرحان أوي إنك هنا. يلا نلعب، ونتعلم سوا. انت شاطر، وتقدر تعمل أي حاجة')">🔊 اسمع الترحيب</button></div>
+<div class="hero"><div class="sun">☀️</div><h1>أهلاً بيك في <span>نقدر الذكي</span></h1><p>اختار طريقك، ويلا نتعلم ونلعب سوا<br>أنت تقدر، وكلنا معاك</p><button class="btn primary" onclick="speak('أهلاً بيك يا بطل، في نقدر الذكي. أنا فرحانة أوي إنك هنا. يلا نلعب، ونتعلم سوا. انت شاطر، وتقدر تعمل أي حاجة')">🔊 اسمع الترحيب</button></div>
 <div class="grid">
 <div class="card blue" onclick="openPath('blind')"><div class="emoji">👁️‍🗨️</div><h2>أنا مش بشوف</h2><p>تعلم بالاستماع واللمس مع قصص وأغاني ممتعة</p><button class="btn blue" onclick="event.stopPropagation();openPath('blind')">ابدأ الاستماع</button></div>
 <div class="card purple" onclick="openPath('deaf')"><div class="emoji">🤟</div><h2>أنا مش بسمع</h2><p>تعلم بالمشاهدة والإشارة والصور الملونة</p><button class="btn purple" onclick="event.stopPropagation();openPath('deaf')">ابدأ المشاهدة</button></div>
@@ -58,8 +60,24 @@ input,select{width:100%;padding:12px;border:1px solid #E5E7EB;border-radius:12px
 </div>
 <div class="box"><h2>🎮 العب بسرعة</h2><p><b>إيه هو حرف الألف؟</b></p><div class="quiz"><button onclick="check(this,true)">أ - زي أسد 🦁</button><button onclick="check(this,false)">ب - زي بطة 🦆</button><button onclick="check(this,false)">ت - زي تفاح 🍎</button></div><div class="result" id="quickResult"></div></div>
 </section>
-
-<section id="path"><div class="box"><button onclick="show('home')">⬅ رجوع للرئيسية</button><h2 id="pathTitle">مسارك</h2><p id="pathDesc"></p><button class="btn green" onclick="speak(document.getElementById('pathDesc').innerText)">🔊 اسمع الشرح</button></div><div class="box"><h2>📖 الدروس</h2><div class="lessons" id="lessonsBox"></div><div class="result" id="lessonText"></div></div><div class="box"><h2>🏠 مهارات الحياة</h2><div class="lessons" id="skillsBox"></div><div class="result" id="skillText"></div></div><div class="box"><h2>🛡️ حماية + ثقة + شغل</h2><ul><li>لو حد تنمر عليك: قول لا، امشي، واحكي لحد كبير بتثق فيه.</li><li>انت قوي وشاطر، وغلطك مش عيب.</li><li>لما تكبر ممكن تشتغل على النت: رسم، كتابة، ترجمة.</li></ul></div></section>
+<section id="path"><div class="box"><button onclick="show('home')">⬅ رجوع للرئيسية</button><h2 id="pathTitle">مسارك</h2><p id="pathDesc"></p><button class="btn green" onclick="speak(document.getElementById('pathDesc').innerText)">🔊 اسمع الشرح</button></div>
+<div class="box" id="deafSignerBox" style="display:none">
+<h2>🤟 صديقتك جنة - المترجم بتاعك</h2>
+<div class="signer">
+<img id="janaImg" src="IMG-20261223-WA0061.webp" class="jana-img stop" alt="جنة المترجم" onerror="this.style.display='none';document.getElementById('janaEmoji').style.display='block'">
+<div id="janaEmoji" style="display:none;font-size:100px">🧕</div>
+<div style="font-size:40px" id="signerHands">👋 🤟</div>
+<div class="signer-text" id="signerText">أهلاً بيك! 👋 أنا جنة، اسألني أي حاجة وأنا هرد عليك بالإشارة</div>
+<div id="signerSub" style="color:#6B7280">دوس على سؤال من تحت، أو اكتب سؤالك، أو افتح الكاميرا ووريني إشارتك</div>
+</div>
+<div class="camera-box"><h3 style="margin-top:0">📷 كاميرتك - وريني إشارتك</h3><video id="camVideo" autoplay playsinline style="display:none"></video><p id="camStatus">الكاميرا لسه مقفولة، دوس على الزرار عشان أشوفك</p><button class="btn purple" onclick="openCamera()">📷 افتح الكاميرا عشان أشوفك</button><button class="btn" onclick="closeCamera()">❌ اقفل الكاميرا</button><p style="font-size:13px;color:#9CA3AF">الكاميرا بتشتغل على موبايلك بس، مش بتتسجل ولا بتتبعت لحد</p></div>
+<input id="deafAsk" placeholder="اكتب سؤالك هنا... مثال: أنا فين؟"><button class="btn purple" onclick="askSigner()">اسأل جنة بالإشارة</button>
+<div class="lessons" style="margin-top:12px"><button class="lesson" onclick="askSignerPreset('أنا فين؟')">📍 أنا فين؟</button><button class="lesson" onclick="askSignerPreset('عايز أروح الحمام')">🚽 عايز الحمام</button><button class="lesson" onclick="askSignerPreset('أنا جعان')">🍎 أنا جعان</button><button class="lesson" onclick="askSignerPreset('أنا محتاج مساعدة')">🆘 محتاج مساعدة</button><button class="lesson" onclick="askSignerPreset('عايز ألعب')">🎮 عايز ألعب</button><button class="lesson" onclick="askSignerPreset('علمني حرف الألف')">📖 حرف الألف</button></div>
+<p style="text-align:center;color:#6B7280">لو فتحت الكاميرا، اعمل إشارتك قدامها، وبعدين دوس على معناها من الزراير دي، وجنة هترد عليك بطريقتك</p>
+</div>
+<div class="box"><h2>📖 الدروس</h2><div class="lessons" id="lessonsBox"></div><div class="result" id="lessonText"></div></div>
+<div class="box"><h2>🏠 مهارات الحياة</h2><div class="lessons" id="skillsBox"></div><div class="result" id="skillText"></div></div>
+<div class="box"><h2>🛡️ حماية + ثقة + شغل</h2><ul><li>لو حد تنمر عليك: قول لا، امشي، واحكي لحد كبير بتثق فيه.</li><li>انت قوي وشاطر، وغلطك مش عيب.</li><li>لما تكبر ممكن تشتغل على النت: رسم، كتابة، ترجمة.</li></ul></div></section>
 <section id="assistant"><div class="box"><button onclick="show('home')">⬅ رجوع</button><h2>🤖 المساعد الذكي</h2><input id="askInput" placeholder="اكتب سؤالك هنا..."><button class="btn primary" onclick="askBot()">اسأل المساعد</button><button class="btn" onclick="startListen()">🎤 اتكلم</button><div class="result" id="botAnswer">أنا هنا! اسألني عن الحروف أو الأرقام أو أي درس.</div><button class="btn" onclick="speak(document.getElementById('botAnswer').innerText)">🔊 اسمع الرد</button></div></section>
 <section id="translate"><div class="box"><button onclick="show('home')">⬅ رجوع</button><h2>🤟 مترجم لغة الإشارة</h2><input id="toSign" placeholder="مثال: أهلا، شكرا، مساعدة"><button class="btn purple" onclick="doTranslate()">ترجم لإشارة</button><div class="result" id="signOut" style="font-size:40px"></div><select id="fromSign"><option value="👋">👋</option><option value="🙏">🙏</option><option value="❤️">❤️</option><option value="🆘">🆘</option><option value="✋">✋</option></select><button class="btn purple" onclick="doReverse()">ترجم لكلام</button><div class="result" id="wordOut"></div></div></section>
 <section id="sign"><div class="box"><button onclick="show('home')">⬅ رجوع</button><h2>✋ تعليم لغة الإشارة</h2><div class="letters" id="lettersBox"></div><div class="result" id="letterInfo"></div><h3>كلمات مهمة</h3><div class="lessons"><button class="lesson" onclick="showWord('أهلاً','👋')">👋 أهلاً</button><button class="lesson" onclick="showWord('شكراً','🙏')">🙏 شكراً</button><button class="lesson" onclick="showWord('من فضلك','🤲')">🤲 من فضلك</button><button class="lesson" onclick="showWord('أنا محتاج مساعدة','🆘')">🆘 محتاج مساعدة</button><button class="lesson" onclick="showWord('أنا بحبك','❤️')">❤️ أنا بحبك</button></div><div class="result" id="wordInfo"></div></div></section>
@@ -68,34 +86,37 @@ input,select{width:100%;padding:12px;border:1px solid #E5E7EB;border-radius:12px
 <script>
 let points=parseInt(localStorage.getItem('naqdar_points')||0);
 let stars=parseInt(localStorage.getItem('naqdar_stars')||0);
+let camStream=null;
 function updateScore(){document.getElementById('pointsCount').innerText=points;document.getElementById('starsCount').innerText=stars;localStorage.setItem('naqdar_points',points);localStorage.setItem('naqdar_stars',stars);}
 updateScore();
 function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
-// صوت أقرب للبني آدمين: مصري، أبطأ، وقفات بين الجمل
-function speak(t){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.replace(/\./g,'... ').replace(/،/g,'... '));u.lang='ar-EG';u.rate=0.92;u.pitch=1.05;u.volume=1;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang&&x.lang.startsWith('ar')&&x.name.toLowerCase().includes('egypt'))||voices.find(x=>x.lang&&x.lang.startsWith('ar'));if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){alert(t);}}
-function startListen(){try{let R=new (window.SpeechRecognition||window.webkitSpeechRecognition)();R.lang='ar-EG';R.onresult=e=>{document.getElementById('askInput').value=e.results[0][0].transcript;askBot();};R.start();}catch(e){alert('اكتب سؤالك، المتصفح ده مش بيدعم الكلام');}}
+function speak(t){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.replace(/\./g,'... '));u.lang='ar-EG';u.rate=0.92;u.pitch=1.05;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang&&x.lang.startsWith('ar'));if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+function startListen(){try{let R=new (window.SpeechRecognition||window.webkitSpeechRecognition)();R.lang='ar-EG';R.onresult=e=>{document.getElementById('askInput').value=e.results[0][0].transcript;askBot();};R.start();}catch(e){alert('اكتب سؤالك');}}
 function confetti(){for(let i=0;i<8;i++){let c=document.createElement('div');c.className='confetti';c.innerText=['🎉','⭐','💛','🎈'][i%4];c.style.left=(20+Math.random()*60)+'%';document.body.appendChild(c);setTimeout(()=>c.remove(),1300);}}
 function vibrate(){try{navigator.vibrate&&navigator.vibrate([100,50,100]);}catch(e){}}
-function check(btn,ok){let box=btn.closest('.box');let res=box.querySelector('.result');if(ok){points++;stars++;updateScore();res.innerHTML='<span class="good">برافو عليك يا بطل! كسبت نجمة ونقطة</span>';confetti();speak('برافو عليك يا بطل، انت شاطر أوي، يلا نكمل');vibrate();}else{res.innerHTML='<span class="bad">حاول تاني، انت تقدر!</span>';speak('ولا يهمك، حاول تاني، انت تقدر');}}
-function openPath(type){let t=document.getElementById('pathTitle'),d=document.getElementById('pathDesc'),lessons=document.getElementById('lessonsBox'),skills=document.getElementById('skillsBox');
-if(type=='blind'){t.innerText='👁️‍🗨️ أنا مش بشوف';d.innerText='هنتعلم بالصوت واللمس. أنا معاك، متخافش، يلا نبدأ سوا.';document.getElementById('darkBox').style.display='flex';speak('أنا معاك يا بطل، متخافش خالص، يلا نتعلم سوا بالصوت');setTimeout(()=>document.getElementById('darkBox').style.display='none',2000);vibrate();lessons.innerHTML='<div class="lesson" onclick="showLesson(\'حرف الألف، أ زي أسد، قول ورايا، آاا\')">أ - حروف بالصوت</div><div class="lesson" onclick="showLesson(\'رقم واحد، واحد، زي قلم واحد\')">1 - أرقام بالصوت</div><div class="lesson" onclick="showLesson(\'لو عايز تشتري حاجة، قول اسمها، واسمع السعر، وادفع بالراحة\')">🛒 شرا لوحدك</div>';skills.innerHTML='<div class="lesson" onclick="showSkill(\'امسك الموبايل بايدك الاتنين، ودوس بالراحة، واسمع الصوت\')">📱 موبايل</div><div class="lesson" onclick="showSkill(\'امشي بالراحة، وخلي ايدك قدامك، واسأل لو احتجت مساعدة\')">🚶 مشي</div>';}
-if(type=='deaf'){t.innerText='🤟 أنا مش بسمع';d.innerText='هنتعلم بالإشارة والصور والكتابة الكبيرة. أهلاً بيك!';confetti();lessons.innerHTML='<div class="lesson" onclick="showLesson(\'أ، ارفع ايدك واعمل شكل الألف\')">أ - حروف بالإشارة</div><div class="lesson" onclick="showLesson(\'واحد، ارفع صباع واحد\')">1 - أرقام بالإشارة</div>';skills.innerHTML='<div class="lesson" onclick="showSkill(\'لو عايز تكلم حد، بصله، ابتسم، واعمل إشارة أهلاً\')">🗣️ كلام مع الناس</div><div class="lesson" onclick="showSkill(\'لو احتجت مساعدة، ارفع ايدك واعمل إشارة ساعدني\')">🆘 طلب مساعدة</div>';}
-if(type=='slow'){t.innerText='🧩 أنا بتعلم ببطء';d.innerText='هنلعب ونتعلم بالصور والألعاب، براحتك خالص. برافو يلا نلعب!';confetti();speak('برافو يا بطل، يلا نلعب ونتعلم، براحتك خالص');lessons.innerHTML='<div class="lesson" onclick="showLesson(\'أ زي أسد، ب زي بطة، شوف الصورة وكرر ورايا\')">أ - حروف بالصور</div><div class="lesson" onclick="showLesson(\'واحد تفاحة، اتنين تفاحتين، عد معايا\')">1 - أرقام بالألعاب</div>';skills.innerHTML='<div class="lesson" onclick="showSkill(\'اللبس، البس التيشيرت الأول، بعدين البنطلون، بعدين الشوز\')">👕 لبس</div><div class="lesson" onclick="showSkill(\'الغسيل، اغسل ايدك بالميه والصابون، ونشفها كويس\')">🧼 غسيل</div><div class="lesson" onclick="showSkill(\'لو زعلان، خد نفس عميق، وقول أنا زعلان\')">❤️ مشاعر</div>';}
-show('path');}
+function check(btn,ok){let box=btn.closest('.box');let res=box.querySelector('.result');if(ok){points++;stars++;updateScore();res.innerHTML='<span class="good">برافو عليك يا بطل! كسبت نجمة ونقطة</span>';confetti();speak('برافو عليك يا بطل، انت شاطر أوي');vibrate();}else{res.innerHTML='<span class="bad">حاول تاني، انت تقدر!</span>';speak('ولا يهمك، حاول تاني، انت تقدر');}}
+async function openCamera(){try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});let v=document.getElementById('camVideo');v.srcObject=camStream;v.style.display='block';document.getElementById('camStatus').innerText='أنا شايفاك دلوقتي 👋 اعمل إشارتك قدام الكاميرا، وبعدين دوس على معناها من تحت';talkSigner('👋 🤟 😊','أنا شايفاك دلوقتي! اعمل إشارتك، وأنا هرد عليك بطريقتك','شايفاك، يلا وريني');}catch(e){document.getElementById('camStatus').innerText='الكاميرا مش راضية تفتح، دوس Allow / سماح لما الموبايل يسألك، أو جرب من كروم';alert('الموبايل طلب إذن الكاميرا، دوس سماح Allow');}}
+function closeCamera(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}document.getElementById('camVideo').style.display='none';document.getElementById('camStatus').innerText='الكاميرا اتقفلت';}
+let signerAnswers=[
+{keys:['فين','مكان','انا فين'],hands:'📍 👉 🏠',text:'انت في موقع نقدر الذكي، في بيتك، وانت في أمان',sub:'أنا معاك، متخافش'},
+{keys:['حمام','تواليت'],hands:'🚽 👉 🚶',text:'الحمام هناك، امشي بالراحة، ولو احتجت حد نادي عليا',sub:'امشي بالراحة'},
+{keys:['جعان','اكل','جوع'],hands:'🍎 🤲 😋',text:'انت جعان؟ يلا ناكل تفاحة جميلة، واشرب ميه',sub:'كل واشرب بالراحة'},
+{keys:['مساعدة','ساعد'],hands:'🆘 🤝 ❤️',text:'أنا معاك، متخافش، قولي محتاج إيه وأنا أساعدك',sub:'أنا جنبك على طول'},
+{keys:['العب','لعبة','لعب'],hands:'🎮 🧩 🎉',text:'يلا نلعب! دوس على لعبة، وهتكسب نجمة',sub:'اللعب جميل وممتع'},
+{keys:['ألف','حرف'],hands:'📖 ✋ 🅰️',text:'حرف الألف، أ زي أسد، اعمل إشارة الألف بايدك كده',sub:'أ - أسد'},
+{keys:['اهلا','سلام','ازيك'],hands:'👋 😊 ❤️',text:'أهلاً بيك يا بطل! أنا فرحانة أوي إنك هنا',sub:'أهلاً أهلاً'},
+{keys:['شكرا','شكر'],hands:'🙏 ❤️ 😊',text:'العفو يا بطل، انت شاطر وجميل',sub:'أي وقت أنا معاك'},
+{keys:['بحبك','حب'],hands:'❤️ 🤟 😊',text:'وأنا كمان بحبك أوي، انت جميل وشاطر',sub:'انت غالي علينا'},
+{keys:['زعلان','خايف','عيط'],hands:'🤗 ❤️ 🫂',text:'ولا يهمك، خد نفس عميق، أنا معاك، وكل حاجة هتبقى كويسة',sub:'أنا جنبك، متخافش'},
+];
+function talkSigner(hands,text,sub){let img=document.getElementById('janaImg');if(img)img.classList.remove('stop');let h=document.getElementById('signerHands');let t=document.getElementById('signerText');let s=document.getElementById('signerSub');let i=0;let handsList=hands.split(' ');let interval=setInterval(()=>{h.innerText=handsList[i%handsList.length]+' '+handsList[(i+1)%handsList.length];i++;},500);t.innerText=text;s.innerText=sub;setTimeout(()=>{clearInterval(interval);if(img)img.classList.add('stop');h.innerText=hands;},3000);try{navigator.vibrate&&navigator.vibrate([50,50,50]);}catch(e){}}
+function askSigner(){let q=document.getElementById('deafAsk').value||'';if(!q){talkSigner('👋 🤟 ❓','اكتب سؤالك، أو دوس على سؤال من تحت، أو وريني إشارتك في الكاميرا','أنا مستنياك');return;}let found=signerAnswers.find(a=>a.keys.some(k=>q.includes(k)));if(found)talkSigner(found.hands,found.text,found.sub);else talkSigner('🤟 📖 ❤️','فهمتك يا بطل، بس لسه بتعلم السؤال ده. جرب سؤال من اللي تحت، أو وريني في الكاميرا','أنا بتعلم معاك');}
+function askSignerPreset(q){document.getElementById('deafAsk').value=q;askSigner();}
+function openPath(type){let t=document.getElementById('pathTitle'),d=document.getElementById('pathDesc'),lessons=document.getElementById('lessonsBox'),skills=document.getElementById('skillsBox');document.getElementById('deafSignerBox').style.display='none';if(type=='blind'){t.innerText='👁️‍🗨️ أنا مش بشوف';d.innerText='هنتعلم بالصوت واللمس. أنا معاك، متخافش، يلا نبدأ سوا.';document.getElementById('darkBox').style.display='flex';speak('أنا معاك يا بطل، متخافش خالص، يلا نتعلم سوا بالصوت');setTimeout(()=>document.getElementById('darkBox').style.display='none',2000);vibrate();lessons.innerHTML='<div class="lesson" onclick="showLesson(\'حرف الألف، أ زي أسد، قول ورايا، آاا\')">أ - حروف بالصوت</div><div class="lesson" onclick="showLesson(\'رقم واحد، واحد، زي قلم واحد\')">1 - أرقام بالصوت</div><div class="lesson" onclick="showLesson(\'لو عايز تشتري حاجة، قول اسمها، واسمع السعر، وادفع بالراحة\')">🛒 شرا لوحدك</div>';skills.innerHTML='<div class="lesson" onclick="showSkill(\'امسك الموبايل بايدك الاتنين، ودوس بالراحة، واسمع الصوت\')">📱 موبايل</div><div class="lesson" onclick="showSkill(\'امشي بالراحة، وخلي ايدك قدامك، واسأل لو احتجت مساعدة\')">🚶 مشي</div>';}if(type=='deaf'){t.innerText='🤟 أنا مش بسمع';d.innerText='هنتعلم بالإشارة والصور والكتابة الكبيرة. أهلاً بيك!';document.getElementById('deafSignerBox').style.display='block';setTimeout(()=>talkSigner('👋 🤟 😊','أهلاً بيك يا بطل! أنا جنة، اسألني أي حاجة وأنا هرد عليك بالإشارة','أنا معاك'),500);confetti();lessons.innerHTML='<div class="lesson" onclick="showLesson(\'أ، ارفع ايدك واعمل شكل الألف\')">أ - حروف بالإشارة</div><div class="lesson" onclick="showLesson(\'واحد، ارفع صباع واحد\')">1 - أرقام بالإشارة</div>';skills.innerHTML='<div class="lesson" onclick="showSkill(\'لو عايز تكلم حد، بصله، ابتسم، واعمل إشارة أهلاً\')">🗣️ كلام مع الناس</div><div class="lesson" onclick="showSkill(\'لو احتجت مساعدة، ارفع ايدك واعمل إشارة ساعدني\')">🆘 طلب مساعدة</div>';}if(type=='slow'){t.innerText='🧩 أنا بتعلم ببطء';d.innerText='هنلعب ونتعلم بالصور والألعاب، براحتك خالص. برافو يلا نلعب!';confetti();speak('برافو يا بطل، يلا نلعب ونتعلم، براحتك خالص');lessons.innerHTML='<div class="lesson" onclick="showLesson(\'أ زي أسد، ب زي بطة، شوف الصورة وكرر ورايا\')">أ - حروف بالصور</div><div class="lesson" onclick="showLesson(\'واحد تفاحة، اتنين تفاحتين، عد معايا\')">1 - أرقام بالألعاب</div>';skills.innerHTML='<div class="lesson" onclick="showSkill(\'اللبس، البس التيشيرت الأول، بعدين البنطلون، بعدين الشوز\')">👕 لبس</div><div class="lesson" onclick="showSkill(\'الغسيل، اغسل ايدك بالميه والصابون، ونشفها كويس\')">🧼 غسيل</div><div class="lesson" onclick="showSkill(\'لو زعلان، خد نفس عميق، وقول أنا زعلان\')">❤️ مشاعر</div>';}show('path');}
 function showLesson(t){document.getElementById('lessonText').innerHTML=t;speak(t);}
 function showSkill(t){document.getElementById('skillText').innerHTML=t;speak(t);}
 function askBot(){let q=document.getElementById('askInput').value||'';let a='أنا هنا أساعدك يا بطل، اسألني عن الحروف أو الأرقام أو أي درس، ويلا نلعب سوا.';if(q.includes('ألف')||q.includes('حرف'))a='حرف الألف، أ زي أسد، قول ورايا، آاا';else if(q.includes('رقم')||q.includes('واحد'))a='رقم واحد، واحد، زي قلم واحد';else if(q.includes('أهلا')||q.includes('السلام'))a='أهلاً بيك يا بطل، انت شاطر وتقدر تعمل أي حاجة';else if(q.includes('مساعدة'))a='أنا معاك، متخافش، قولي محتاج إيه وأنا أساعدك';document.getElementById('botAnswer').innerText=a;speak(a);}
 let signs={'أهلا':'👋 أهلاً','اهلا':'👋 أهلاً','شكرا':'🙏 شكراً','شكراً':'🙏 شكراً','مساعدة':'🆘 أنا محتاج مساعدة','بحبك':'❤️ أنا بحبك','من فضلك':'🤲 من فضلك'};
 function doTranslate(){let v=document.getElementById('toSign').value.trim();document.getElementById('signOut').innerText=signs[v]||'✋ '+v;speak(v);}
 function doReverse(){let v=document.getElementById('fromSign').value;let m={'👋':'أهلاً','🙏':'شكراً','❤️':'أنا بحبك','🆘':'أنا محتاج مساعدة','✋':'قف، استنى'};document.getElementById('wordOut').innerText=m[v];speak(m[v]);}
-let letters=['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','هـ','و','ي'];
-document.getElementById('lettersBox').innerHTML=letters.map(l=>`<div class="letter" onclick="showLetter('${l}')"><b>${l}</b>🤟 دوس</div>`).join('');
-function showLetter(l){let t='حرف '+l+', اعمل إشارته بايدك، وقول صوته بصوت عالي';document.getElementById('letterInfo').innerText=t;speak(t);}
-function showWord(w,e){document.getElementById('wordInfo').innerText=e+' '+w;speak(w);}
-let stories=[{title:'قصة الأسد الشجاع 🦁',text:'كان فيه أسد صغير بيخاف، بس جرب وقال أنا أقدر، وبقى شجاع وقوي. وانت كمان تقدر!'},{title:'قصة الأرقام المرحة 🔢',text:'واحد تفاحة، اتنين موزة، تلاتة برتقالة. عد معايا وغنّي، الأرقام سهلة وجميلة.'},{title:'قصة أنا بحب نفسي ❤️',text:'أنا شاطر، أنا جميل، أنا أقدر أتعلم أي حاجة. قول ورايا، أنا أقدر!'},{title:'قصة لا للتنمر 🛡️',text:'لو حد ضايقك، قول لا بصوت قوي، وامشي، واحكي لحد كبير. انت مش لوحدك، كلنا معاك.'},{title:'قصة الشغل على النت 💻',text:'لما تكبر ممكن ترسم وتبيع رسمك على النت، أو تكتب قصص، أو تترجم. شغلك هيبقى جميل.'}];
-document.getElementById('stories').innerHTML=stories.map(s=>`<div class="box"><h3>${s.title}</h3><p>${s.text}</p><button class="btn green" onclick="speak(\`${s.text}\`)">🔊 اسمع القصة</button></div>`).join('');
-function bigFont(){document.body.style.fontSize='22px';}
-function normalFont(){document.body.style.fontSize='16px';}
-</script>
-</body>
-</html>
+let letters=['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','
