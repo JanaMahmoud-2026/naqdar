@@ -1,4 +1,4 @@
-html_code = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -10,7 +10,6 @@ html_code = r'''<!DOCTYPE html>
       --purple-light: #8b5cf6;
       --blue: #2563eb;
       --orange: #f97316;
-      --green: #16a34a;
       --bg: #f8fafc;
       --surface: #ffffff;
       --text: #0f172a;
@@ -30,7 +29,6 @@ html_code = r'''<!DOCTYPE html>
       --purple: #a855f7;
       --blue: #38bdf8;
       --orange: #fb923c;
-      --green: #4ade80;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -170,11 +168,9 @@ html_code = r'''<!DOCTYPE html>
       transition: transform 0.15s, opacity 0.15s;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
     .btn-primary { background: var(--orange); color: #fff; }
     .btn-purple { background: var(--purple); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
-    .btn-green { background: var(--green); color: #fff; }
     .btn-outline {
       background: var(--surface);
       color: var(--purple);
@@ -205,7 +201,7 @@ html_code = r'''<!DOCTYPE html>
 
     /* الكروت الثلاثة الرئيسية */
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -255,40 +251,6 @@ html_code = r'''<!DOCTYPE html>
       background: var(--purple);
       color: #fff;
       border-color: var(--purple);
-    }
-    .chip.correct { background: var(--green); color: #fff; border-color: var(--green); }
-    .chip.wrong { background: #dc2626; color: #fff; border-color: #dc2626; }
-
-    /* قسم المحاضرات */
-    .lecture-card .lecture-badge {
-      display: inline-block;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: rgba(37,99,235,0.1);
-      color: var(--blue);
-      align-self: flex-start;
-    }
-    .lecture-details {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.85rem;
-      font-size: 0.92rem;
-      display: grid;
-      gap: 0.4rem;
-    }
-    .lecture-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .lecture-done-badge {
-      color: var(--green);
-      font-weight: 800;
     }
 
     /* قسم جني */
@@ -535,7 +497,7 @@ html_code = r'''<!DOCTYPE html>
     <!-- 6. مكتبة المحاضرات -->
     <section id="lectures">
       <h2 class="section-title">📚 مكتبة المحاضرات التعليمية</h2>
-      <p class="section-sub">محاضرات منظمة تشمل الهدف، الشرح المبسط، المثال التطبيقي، التدريب العملي، والاستماع الصوتي.</p>
+      <p class="section-sub">محاضرات منظمة تشمل الأهداف، الشرح، المثال التطبيقي، والاستماع الصوتي.</p>
       <div class="chip-row" style="margin-bottom:1rem;" id="lectureCats"></div>
       <div class="grid-2" id="lecturesGrid"></div>
     </section>
@@ -543,9 +505,9 @@ html_code = r'''<!DOCTYPE html>
     <!-- 7. الألعاب والاختبارات -->
     <section id="quiz">
       <h2 class="section-title">🎯 الاختبار التفاعلي وكسب النجوم</h2>
-      <p class="section-sub">تُمنح النقاط والنجوم فقط عند الإجابة الصحيحة. <strong id="quizCounter"></strong></p>
+      <p class="section-sub">تُمنح النقاط والنجوم فقط عند الإجابة الصحيحة.</p>
       <div class="card" id="quizBox">
-        <h3 id="quizQuestion">ما هو التصرف الصحيح إذا شعرت بالضيق أو الحزن؟</h3>
+        <h3 id="quizQuestion">جاري تحميل السؤال...</h3>
         <div class="chip-row" id="quizOptions"></div>
         <div id="quizFeedback" class="status-box" style="display:none;"></div>
         <button type="button" class="btn btn-purple" style="align-self:flex-start;" onclick="nextQuiz()">السؤال التالي</button>
@@ -577,14 +539,12 @@ html_code = r'''<!DOCTYPE html>
 
   <footer>
     <p>منصة <strong>نقدر الذكي – Nagdar Smart</strong> | معاً، نقدر... ونصنع الفرق</p>
-    <p style="font-size:0.85rem; margin-top:0.3rem;">يتم حفظ النقاط والنجوم وتقدم المحاضرات محلياً داخل متصفحك عبر LocalStorage.</p>
+    <p style="font-size:0.85rem; margin-top:0.3rem;">يتم حفظ النقاط والنجوم محلياً داخل متصفحك عبر LocalStorage.</p>
   </footer>
 
   <script>
     /* ========= 1. نظام النقاط والنجوم (LocalStorage) ========= */
-    let progress = JSON.parse(localStorage.getItem("nagdar_progress") || '{"points":0,"stars":0,"doneLectures":[]}');
-    if (!Array.isArray(progress.doneLectures)) progress.doneLectures = [];
-
+    let progress = JSON.parse(localStorage.getItem("nagdar_progress") || '{"points":0,"stars":0}');
     function updateScoreUI() {
       document.getElementById("pointsCount").textContent = progress.points;
       document.getElementById("starsCount").textContent = progress.stars;
@@ -640,6 +600,7 @@ html_code = r'''<!DOCTYPE html>
       speakText(msg);
     }
 
+    /* معاينة ملف الصوت الشخصي محلياً فقط */
     function previewCustomVoice(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -750,110 +711,13 @@ html_code = r'''<!DOCTYPE html>
       }
     }
 
-    /* ========= 10. مكتبة المحاضرات (10 محاضرات كاملة ومنظمة) ========= */
+    /* ========= 10. مكتبة المحاضرات ========= */
     const lectures = [
-      {
-        id: "lec-1",
-        cat: "الصحة النفسية",
-        duration: "5 دقائق",
-        title: "فهم المشاعر والتعبير عنها",
-        goal: "التعرف على مشاعر الفرح والغضب والقلق والتعبير عنها بأمان.",
-        desc: "كلنا بنحس بمشاعر مختلفة في اليوم: أوقات فرح، وأوقات زعل أو خوف. المهم إننا نعبر عنها بكلام أو إشارة هادية بدل ما نكتمها أو نغضب.",
-        example: "عندما أشعر بالضيق أقول لشخص أثق به: أنا حزين وأحتاج أن أتحدث.",
-        practice: "اذكر الآن موقفاً أفرحك اليوم وموقفاً جعلك تحتاج إلى مساعدة."
-      },
-      {
-        id: "lec-2",
-        cat: "التواصل",
-        duration: "4 دقائق",
-        title: "طلب المساعدة بلطف وثقة",
-        goal: "تعلم صيغة واضحة ومهذبة لطلب الدعم عند الحاجة.",
-        desc: "طلب المساعدة مش ضعف أبداً، ده ذكاء وشجاعة. استخدم نبرة هادية أو إشارة واضحة، واشكر الشخص اللي ساعدك.",
-        example: "ممكن تساعدني في فتح الكتاب من فضلك؟ شكراً لك!",
-        practice: "تدرّب على قول أو إشارة جملة: (ممكن تساعدني؟) مع ابتسامة لطيفة."
-      },
-      {
-        id: "lec-3",
-        cat: "مهارات الحياة",
-        duration: "6 دقائق",
-        title: "تنظيم الوقت اليومي بخطوات بسيطة",
-        goal: "ترتيب وقت المذاكرة والراحة واللعب في جدول مرن.",
-        desc: "تقطيع اليوم لخطوات صغيرة بيخلي المهام أسهل وأمتع. لما تخلص خطوة، خد راحة قصيرة واشرب ماء.",
-        example: "أخصص 20 دقيقة للتعلم ثم 10 دقائق راحة ولعب.",
-        practice: "رتّب 3 مهام بسيطة هتعملها النهارده بالترتيب."
-      },
-      {
-        id: "lec-4",
-        cat: "التكنولوجيا",
-        duration: "5 دقائق",
-        title: "استخدام الإنترنت بأمان",
-        goal: "حماية الخصوصية وتجنب الروابط أو الأشخاص غير المعروفين.",
-        desc: "الإنترنت مفيد جداً للتعلم، لكن بياناتك الشخصية زي كلمة المرور، اسم المدرسة، والعنوان لازم تفضل سرية.",
-        example: "أستشير أهلي أو معلمي قبل فتح أي رابط أو تحميل ملف غير معروف.",
-        practice: "هل من الآمن إرسال كلمة المرور لصديق على الإنترنت؟ الإجابة: لا!"
-      },
-      {
-        id: "lec-5",
-        cat: "مهارات الدراسة",
-        duration: "5 دقائق",
-        title: "التركيز أثناء المذاكرة خطوة بخطوة",
-        goal: "تقليل التشتت وتسهيل حفظ المعلومات الجديدة.",
-        desc: "لما يكون قدامك درس كبير، اقسمه لأجزاء صغيرة. ابعد أي صوت عالٍ أو ألعاب قريبة، واستخدم الألوان لتوضيح الكلمات المهمة.",
-        example: "أقرأ فقرة واحدة ثم أشرحها لنفسي بصوت مسموع.",
-        practice: "اختر كلمة جديدة اليوم، اقرأها بصوت عالٍ، وقلها في جملة من عندك."
-      },
-      {
-        id: "lec-6",
-        cat: "التواصل",
-        duration: "4 دقائق",
-        title: "التحية وآداب التعامل مع الأصدقاء",
-        goal: "بناء صداقات إيجابية من خلال الاحترام والابتسامة.",
-        desc: "البداية الحلوة بتفتح الباب للصداقة. لما تقابل زميلك، سلّم عليه بلطف أو أشر له بيدك مع ابتسامة، واسمعه لما يتكلم.",
-        example: "أهلاً، كيف حالك اليوم؟ هل تحب أن نلعب معاً؟",
-        practice: "ابدأ غداً بتحية لطيفة لثلاثة أشخاص في البيت أو المدرسة."
-      },
-      {
-        id: "lec-7",
-        cat: "الصحة النفسية",
-        duration: "4 دقائق",
-        title: "التهدئة والتنفس العميق عند التوتر",
-        goal: "استخدام تمرين تنفس بسيط لاستعادة الهدوء والتركيز.",
-        desc: "لو حسيت بغضب أو توتر، توقف للحظة وجرّب تمرين التنفس: خد نفس ببطء من أنفك، عد لثلاثة، وبعدين طلّع الهواء بهدوء.",
-        example: "عندما أصاب بالتوتر قبل الاختبار، آخذ 3 أنفاس عميقة وهادئة.",
-        practice: "جرّب الآن أخذ نفس عميق 3 مرات مع إغماض عينيك لثوانٍ."
-      },
-      {
-        id: "lec-8",
-        cat: "مهارات الحياة",
-        duration: "5 دقائق",
-        title: "العناية الشخصية والنظافة اليومية",
-        goal: "تثبيت عادات يومية صحية تزيد من الثقة بالنفس.",
-        desc: "الاهتمام بنظافتنا بيخلينا نشعر بالنشاط والسعادة. اغسل أسنانك مرتين يومياً، واغسل يديك بالماء والصابون قبل الأكل وبعده.",
-        example: "بعد الاستيقاظ وقبل النوم أغسل أسناني وأرتب أغراضي.",
-        practice: "راجع روتينك الصباحي وتأكد من إتمام خطوات النظافة كلها."
-      },
-      {
-        id: "lec-9",
-        cat: "التواصل",
-        duration: "5 دقائق",
-        title: "أساسيات لغة الإشارة المصرية للجميع",
-        goal: "فهم أهمية لغة الإشارة في دمج الأصدقاء الصم في المجتمع.",
-        desc: "لغة الإشارة لغة كاملة لها قواعدها وجمالها، واستخدام تعبيرات الوجه مع حركة اليد بيوصل المعنى بسرعة ووضوح.",
-        example: "عند قول (فرحان) بالإشارة، نبتسم لنؤكد معنى السعادة.",
-        practice: "انتقل لقسم (قاموس لغة الإشارة) وجرّب تعلم كلمتين جديدتين اليوم."
-      },
-      {
-        id: "lec-10",
-        cat: "مهارات الدراسة",
-        duration: "6 دقائق",
-        title: "كيف أحتفل بإنجازاتي الصغيرة؟",
-        goal: "تعزيز الثقة بالنفس من خلال تقدير كل خطوة نجاح.",
-        desc: "النجاح مش لازم يكون حاجة كبيرة مرة واحدة. كل حرف بتتعلمه، وكل مسألة بتحلها، ده إنجاز حقيقي يستحق الفخر.",
-        example: "اليوم أنهيت محاضرة وحصلت على نجمة جديدة في المنصة!",
-        practice: "اكتب أو قل لنفسك جملة تشجيع: (أنا أتحسن كل يوم وأقدر أنجح)."
-      }
+      { cat: "الصحة النفسية", title: "فهم المشاعر والتعبير عنها", desc: "التعرف على مشاعر الفرح والغضب والقلق والتعبير عنها بطريقة آمنة.", example: "عندما أشعر بالضيق أقول لشخص أثق به: أنا حزين وأحتاج أن أتحدث." },
+      { cat: "التواصل", title: "طلب المساعدة بلطف", desc: "كيف أطلب ما أحتاج إليه بكلمات أو إشارات واضحة.", example: "ممكن تساعدني في فتح الكتاب؟" },
+      { cat: "مهارات الحياة", title: "تنظيم الوقت اليومي", desc: "ترتيب وقت المذاكرة والراحة واللعب في جدول بسيط.", example: "أخصص 20 دقيقة للتعلم ثم 10 دقائق راحة." },
+      { cat: "التكنولوجيا", title: "استخدام الإنترنت بأمان", desc: "عدم مشاركة كلمات المرور أو البيانات الشخصية مع الغرباء.", example: "أستشير أهلي أو معلمي قبل فتح رابط غير معروف." }
     ];
-
     let activeCat = "الكل";
     function renderLectureCats() {
       const cats = ["الكل", ...new Set(lectures.map(l => l.cat))];
@@ -861,86 +725,47 @@ html_code = r'''<!DOCTYPE html>
         `<button type="button" class="chip ${c === activeCat ? 'active' : ''}" onclick="activeCat='${c}'; renderLectureCats(); renderLectures();">${c}</button>`
       ).join("");
     }
-    function completeLecture(id, title) {
-      if (progress.doneLectures.includes(id)) return;
-      progress.doneLectures.push(id);
-      addReward(10, 1);
-      speakText(`أحسنت! أتممت محاضرة ${title} وحصلت على 10 نقاط ونجمة جديدة.`);
-      renderLectures();
-    }
     function renderLectures() {
       const list = activeCat === "الكل" ? lectures : lectures.filter(l => l.cat === activeCat);
-      document.getElementById("lecturesGrid").innerHTML = list.map(l => {
-        const isDone = progress.doneLectures.includes(l.id);
-        const speechPayload = `${l.title}. الهدف: ${l.goal}. الشرح: ${l.desc}. مثال: ${l.example}. تدريب: ${l.practice}`.replace(/'/g, "");
-        return `
-          <article class="card lecture-card">
-            <div class="lecture-meta">
-              <span class="lecture-badge">${l.cat}</span>
-              <span>⏱ ${l.duration}</span>
-            </div>
-            <h3>${l.title}</h3>
-            <div class="lecture-details">
-              <p><strong>🎯 الهدف:</strong> ${l.goal}</p>
-              <p><strong>📖 الشرح:</strong> ${l.desc}</p>
-              <p><strong>💡 مثال:</strong> ${l.example}</p>
-              <p><strong>✏️ تدريب:</strong> ${l.practice}</p>
-            </div>
-            <div class="chip-row" style="margin-top:auto;">
-              <button type="button" class="btn btn-blue" onclick="speakText('${speechPayload}')">🔊 استمع</button>
-              <button type="button" class="btn ${isDone ? 'btn-green' : 'btn-outline'}" ${isDone ? 'disabled' : ''} onclick="completeLecture('${l.id}', '${l.title.replace(/'/g, "")}')">
-                ${isDone ? '✅ مكتملة' : '✔ أتممت المحاضرة (+10)'}
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
+      document.getElementById("lecturesGrid").innerHTML = list.map(l => `
+        <article class="card">
+          <small style="color:var(--blue); font-weight:700;">${l.cat}</small>
+          <h3>${l.title}</h3>
+          <p>${l.desc}</p>
+          <p><strong>مثال:</strong> ${l.example}</p>
+          <button type="button" class="btn btn-blue" onclick="speakText('${l.title}. ${l.desc} مثال: ${l.example}')">🔊 استمع للمحاضرة</button>
+        </article>
+      `).join("");
     }
     renderLectureCats();
     renderLectures();
 
-    /* ========= 11. الاختبار التفاعلي (8 أسئلة جاهزة فوراً) ========= */
+    /* ========= 11. الاختبار التفاعلي ========= */
     const quizData = [
       { q: "ما هو التصرف الصحيح إذا شعرت بالضيق أو الحزن؟", opts: ["أعبّر عن مشاعري لشخص أثق به", "أكتم مشاعري دائماً"], ans: 0 },
       { q: "هل يجب مشاركة كلمة المرور على الإنترنت مع الغرباء؟", opts: ["نعم", "لا، أحافظ على خصوصيتي"], ans: 1 },
-      { q: "ما هي التحية الودودة عند لقاء صديق جديد؟", opts: ["أهلاً وابتسامة", "السكوت وعدم الرد"], ans: 0 },
-      { q: "ماذا نفعل إذا احتجنا إلى مساعدة في الدرس؟", opts: ["نطلب المساعدة بلطف ووضوح", "نتوقف عن المحاولة فوراً"], ans: 0 },
-      { q: "ما أفضل طريقة لتسهيل المهام الكبيرة؟", opts: ["تقسيمها لخطوات صغيرة", "عملها كلها مرة واحدة بسرعة"], ans: 0 },
-      { q: "ما الذي يساعد على الهدوء عند الشعور بالتوتر؟", opts: ["التنفس العميق والبطيء", "الصراخ والغضب"], ans: 0 },
-      { q: "في لغة الإشارة، ما الذي يزيد المعنى وضوحاً مع حركة اليد؟", opts: ["تعبيرات الوجه", "النظر بعيداً"], ans: 0 },
-      { q: "متى نغسل أيدينا بالماء والصابون؟", opts: ["قبل الأكل وبعده", "مرة واحدة في الأسبوع"], ans: 0 }
+      { q: "ما هي التحية الودودة عند لقاء صديق جديد؟", opts: ["أهلاً وابتسامة", "السكوت وعدم الرد"], ans: 0 }
     ];
     let quizIdx = 0;
-    let quizAnswered = false;
-
     function renderQuiz() {
       const item = quizData[quizIdx];
-      quizAnswered = false;
-      document.getElementById("quizCounter").textContent = `(سؤال ${quizIdx + 1} من ${quizData.length})`;
       document.getElementById("quizQuestion").textContent = item.q;
       document.getElementById("quizFeedback").style.display = "none";
       document.getElementById("quizOptions").innerHTML = item.opts.map((o, i) =>
-        `<button type="button" class="chip" id="quiz-opt-${i}" onclick="answerQuiz(${i})">${o}</button>`
+        `<button type="button" class="chip" onclick="answerQuiz(${i})">${o}</button>`
       ).join("");
     }
     function answerQuiz(i) {
-      if (quizAnswered) return;
-      quizAnswered = true;
       const item = quizData[quizIdx];
       const fb = document.getElementById("quizFeedback");
       fb.style.display = "block";
-      const chosenBtn = document.getElementById(`quiz-opt-${i}`);
       if (i === item.ans) {
-        chosenBtn.classList.add("correct");
         fb.textContent = "أحسنت! إجابة صحيحة 🎉 +15 نقطة و1 نجمة.";
         addReward(15, 1);
         speakText("أحسنت، إجابة صحيحة.");
       } else {
-        chosenBtn.classList.add("wrong");
-        const correctBtn = document.getElementById(`quiz-opt-${item.ans}`);
-        if (correctBtn) correctBtn.classList.add("correct");
-        fb.textContent = "إجابة غير صحيحة، لا تقلق! الإجابة الصحيحة موضحة باللون الأخضر.";
-        speakText("مفيش مشكلة، جرب تاني في السؤال القادم.");
+        fb.textContent = "إجابة غير صحيحة، حاول مرة أخرى في السؤال التالي.";
+        speakText("مفيش مشكلة، جرب تاني.");
       }
     }
     function nextQuiz() {
@@ -950,8 +775,4 @@ html_code = r'''<!DOCTYPE html>
     renderQuiz();
   </script>
 </body>
-</html>'''
-
-with open('index.html', 'w', encoding='utf-8') as f:
-    f.write(html_code)
-print("Saved index.html successfully, size:", len(html_code))
+</html>
