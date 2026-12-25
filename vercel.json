@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/jana/chat.js": {
+      "maxDuration": 30
+    }
+  }
+}
