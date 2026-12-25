@@ -1,0 +1,14 @@
+# الحزم والمجلدات المولدة
+node_modules/
+npm-debug.log*
+
+# ملفات البيئة والمفاتيح السرية (ممنوع رفعها على GitHub)
+.env
+.env.local
+.env.*.local
+
+# ملفات النظام والمحررين
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
