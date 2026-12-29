@@ -916,6 +916,33 @@
     let headBone = null, chestBone = null, leftArmBone = null, rightArmBone = null;
     let activeSignKey = null, signUntil = 0, isSending = false;
 
+    function clearAvatarActionsSafely(targetAvatar) {
+      if (!targetAvatar || !targetAvatar.actions) return;
+      if (typeof targetAvatar.actions.clear === 'function') {
+        targetAvatar.actions.clear();
+      } else if (targetAvatar.actions instanceof Map) {
+        targetAvatar.actions.clear();
+      } else if (typeof targetAvatar.actions === 'object') {
+        Object.keys(targetAvatar.actions).forEach((k) => delete targetAvatar.actions[k]);
+      }
+    }
+
+    function setAvatarActionSafely(targetAvatar, key, action) {
+      if (!targetAvatar || !targetAvatar.actions) return;
+      if (typeof targetAvatar.actions.set === 'function') {
+        targetAvatar.actions.set(key, action);
+      } else {
+        targetAvatar.actions[key] = action;
+      }
+    }
+
+    function safeAvatarCall(fnName, ...args) {
+      if (avatar && typeof avatar[fnName] === 'function') {
+        return avatar[fnName](...args);
+      }
+      return undefined;
+    }
+
     let callSeconds = 0;
     setInterval(() => {
       callSeconds++;
@@ -961,18 +988,19 @@
         avatar.model.position.set(0, 0, 0);
         scene.add(avatar.model);
         avatar.mixer = new THREE.AnimationMixer(avatar.model);
-        avatar.actions.clear();
+        if (!avatar.actions) avatar.actions = new Map();
+        clearAvatarActionsSafely(avatar);
         const names = [];
         for (const clip of gltf.animations || []) {
           const action = avatar.mixer.clipAction(clip);
-          avatar.actions.set(clip.name, action);
-          avatar.actions.set(clip.name.toLowerCase(), action);
+          setAvatarActionSafely(avatar, clip.name, action);
+          setAvatarActionSafely(avatar, clip.name.toLowerCase(), action);
           names.push(clip.name);
         }
         console.log('[JanaAvatar] Animations:', names);
-        avatar.idleName = avatar._findClipName ? avatar._findClipName(['idle', 'breathing', 'stand', 'rest', 'default']) : null;
-        avatar.talkName = avatar._findClipName ? avatar._findClipName(['talk', 'speaking', 'speak', 'explain', 'chat', 'gesture']) : null;
-        avatar.returnToIdle();
+        avatar.idleName = typeof avatar._findClipName === 'function' ? avatar._findClipName(['idle', 'breathing', 'stand', 'rest', 'default']) : null;
+        avatar.talkName = typeof avatar._findClipName === 'function' ? avatar._findClipName(['talk', 'speaking', 'speak', 'explain', 'chat', 'gesture']) : null;
+        safeAvatarCall('returnToIdle');
         frameModelToCamera(avatar.model);
         findBones(avatar.model);
         callDot.classList.remove('err');
@@ -1037,10 +1065,10 @@
       requestAnimationFrame(loop3d);
       const delta = clock.getDelta();
       elapsed += delta;
-      avatar.update(delta);
+      safeAvatarCall('update', delta);
       if (activeSignKey && performance.now() > signUntil) {
         activeSignKey = null;
-        avatar.returnToIdle();
+        safeAvatarCall('returnToIdle');
         if (!callStage.classList.contains('fallback-active') && !isSending) status3d.textContent = 'جني جاهزة';
       }
       applyProgrammedSignPose(activeSignKey, elapsed);
@@ -1074,7 +1102,7 @@
       janaSubtitleText.textContent = 'جني بتفكر...';
       janaOutput.textContent = 'جني بتفكر...';
       status3d.textContent = 'جني بتفكر...';
-      avatar.playAnimation('Thinking');
+      safeAvatarCall('playAnimation', 'Thinking');
 
       try {
         const res = await fetch('/api/jana/chat', {
@@ -1091,12 +1119,12 @@
         const matchedSign = detectSupportedSign(reply);
         activeSignKey = matchedSign || 'GENERAL';
         signUntil = performance.now() + Math.min(Math.max(reply.length * 75, 2400), 7500);
-        avatar.playSignForText(reply);
+        safeAvatarCall('playSignForText', reply);
         status3d.textContent = 'جني ترد...';
 
         speakArabic(reply, () => {
           activeSignKey = null;
-          avatar.returnToIdle();
+          safeAvatarCall('returnToIdle');
           if (!callStage.classList.contains('fallback-active')) status3d.textContent = 'جني جاهزة';
         });
       } catch (_) {
@@ -1104,7 +1132,7 @@
         janaSubtitleText.textContent = errMsg;
         janaOutput.textContent = errMsg;
         activeSignKey = null;
-        avatar.returnToIdle();
+        safeAvatarCall('returnToIdle');
         if (!callStage.classList.contains('fallback-active')) status3d.textContent = 'جني جاهزة';
       } finally {
         isSending = false;
@@ -1121,7 +1149,7 @@
     });
     window.addEventListener('jana:stop', () => {
       activeSignKey = null;
-      avatar.returnToIdle();
+      safeAvatarCall('returnToIdle');
       if (!callStage.classList.contains('fallback-active')) status3d.textContent = 'جني جاهزة';
     });
 
