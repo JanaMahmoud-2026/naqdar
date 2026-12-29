@@ -103,7 +103,6 @@
     .btn-purple { background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-outline { background: var(--surface); color: var(--purple); border: 2px solid var(--purple); }
-    .btn-danger { background: #dc2626; color: #fff; }
     .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.86rem; }
 
     .jana-stage { display: grid; place-items: center; gap: 0.75rem; }
@@ -143,65 +142,9 @@
     .chip:hover, .chip.active { background: var(--purple); color: #fff; border-color: var(--purple); }
 
     .jana-box { background: var(--surface); border: 2px solid var(--purple-light); border-radius: 22px; padding: 1.5rem; box-shadow: var(--shadow); }
-
-    .video-call-shell { display: flex; flex-direction: column; gap: 0.85rem; }
-    .call-stage {
-      position: relative; width: 100%; height: 480px; border-radius: 22px; overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, #312e81 0%, #0f172a 78%);
-      border: 2px solid rgba(139, 92, 246, 0.5);
-    }
-    #jana3dCanvas { width: 100%; height: 100%; display: block; }
-    .call-fallback-img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-      background: #0f172a; display: none; padding: 1rem;
-    }
-    .call-stage.fallback-active .call-fallback-img { display: block; }
-    .call-stage.fallback-active #jana3dCanvas { display: none; }
-
-    .call-topbar {
-      position: absolute; top: 12px; inset-inline: 12px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
-      pointer-events: none; z-index: 3;
-    }
-    .call-badge {
-      background: rgba(15, 23, 42, 0.82); color: #fff; border: 1px solid rgba(255,255,255,0.22);
-      padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.86rem; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 0.45rem;
-    }
-    .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; }
-    .live-dot.err { background: #ef4444; }
-
-    .pip-box {
-      position: absolute; top: 62px; left: 14px; width: 175px; height: 130px;
-      border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,0.85);
-      background: #0f172a; box-shadow: 0 12px 26px rgba(0,0,0,0.48); z-index: 4;
-    }
-    .pip-box video, .pip-box canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pip-box canvas { position: absolute; inset: 0; pointer-events: none; }
-
-    .call-controls-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; }
-    .call-btn {
-      min-height: 54px; border-radius: 16px; border: none; cursor: pointer;
-      font-weight: 800; font-size: 0.98rem; display: inline-flex; align-items: center;
-      justify-content: center; gap: 0.45rem; color: #fff; transition: transform 0.15s, opacity 0.15s;
-    }
-    .call-btn:hover, .call-btn:focus-visible { transform: translateY(-2px); outline: 2px solid var(--purple-light); }
-    .call-btn.cam-on { background: var(--purple); }
-    .call-btn.cam-off { background: var(--blue); }
-    .call-btn.mic { background: #0d9488; }
-    .call-btn.mic.mic-active { background: #dc2626; }
-    .call-btn.stop { background: #334155; }
-
-    .subtitle-bar {
-      background: #0f172a; color: #fff; border-radius: 18px; padding: 1rem 1.2rem;
-      border-right: 6px solid var(--orange); display: grid; gap: 0.45rem;
-    }
-    .subtitle-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; font-size: 0.98rem; }
-    .subtitle-tag {
-      background: rgba(139, 92, 246, 0.28); color: #ede9fe; padding: 0.18rem 0.6rem;
-      border-radius: 999px; font-size: 0.82rem; font-weight: 700; flex-shrink: 0;
-    }
-    .subtitle-tag.reply-tag { background: rgba(249, 115, 22, 0.28); color: #ffedd5; }
+    .cam-wrap { position: relative; width: 100%; max-height: 290px; border-radius: 14px; overflow: hidden; background: #0f172a; }
+    video, canvas.overlay-canvas { width: 100%; height: 270px; object-fit: cover; display: block; }
+    canvas.overlay-canvas { position: absolute; top: 0; left: 0; pointer-events: none; }
 
     .status-box { background: rgba(37,99,235,0.08); border-right: 4px solid var(--blue); padding: 0.75rem 1rem; border-radius: 10px; }
     .note-box { background: rgba(249,115,22,0.1); border-right: 4px solid var(--orange); padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.9rem; }
@@ -233,24 +176,10 @@
     dialog::backdrop { background: rgba(15, 23, 42, 0.6); }
 
     footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 1.75rem 1rem; margin-top: 2rem; }
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; text-align: center; }
-      .hero .chip-row, .floating-tags { justify-content: center; }
-      .call-stage { height: 360px; }
-      .pip-box { width: 124px; height: 94px; top: 56px; left: 10px; }
-      .call-controls-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media print { .a11y-bar, header, .btn, .call-btn, dialog, .call-stage { display: none !important; } }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; text-align: center; } .hero .chip-row, .floating-tags { justify-content: center; } }
+    @media print { .a11y-bar, header, .btn, dialog, .cam-wrap { display: none !important; } }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body>
 
@@ -360,73 +289,48 @@
     </section>
 
     <section id="jana">
-      <h2 class="section-title">🤟 مكالمة فيديو بلغة الإشارة مع «جني»</h2>
-      <p class="section-sub">تواصل مباشر بلغة الإشارة المصرية مع مجسم جني ثلاثي الأبعاد، كاميرا المستخدم المصغّرة (PIP)، وشريط ترجمة فورية.</p>
+      <h2 class="section-title">🤟 قسم الإعاقة السمعية وتطوير «جني»</h2>
+      <p class="section-sub">مصنّف إشارات مخصص فوق MediaPipe Hands يكتب المعنى وينطقه فقط عند التطابق، ويطلب الإعادة إذا لم تتضح الإشارة.</p>
       <div class="jana-box">
-        <div class="video-call-shell">
-          <div id="callStage" class="call-stage">
-            <canvas id="jana3dCanvas"></canvas>
-            <img id="janaFallbackImg" class="call-fallback-img" src="file_00000000d9c89210bfca88721c03d279.png" alt="صورة جني الثابتة البديلة عند تعذر تحميل المجسم" />
-
-            <div class="call-topbar">
-              <span class="call-badge"><span id="callDot" class="live-dot"></span> <span id="jana3dStatus">جاري تحميل /jana.glb...</span></span>
-              <span class="call-badge" id="callTimer">00:00</span>
-            </div>
-
-            <div class="pip-box" title="كاميرا المستخدم (MediaPipe Hands)">
+        <div class="grid-2">
+          <div>
+            <h3>1) من لغة الإشارة إلى الكلام (مصنّف MediaPipe Hands)</h3>
+            <div class="cam-wrap">
               <video id="cameraFeed" autoplay playsinline muted></video>
-              <canvas id="handCanvas"></canvas>
+              <canvas id="handCanvas" class="overlay-canvas"></canvas>
+            </div>
+            <div class="pose-pill" id="handPoseStatus">حالة المصنّف: الكاميرا متوقفة</div>
+            <div class="chip-row" style="margin-top:0.75rem;">
+              <button type="button" class="btn btn-purple" id="startCamBtn">📷 تشغيل الكاميرا + المصنّف</button>
+              <button type="button" class="btn btn-outline" id="stopCamBtn">✖ إغلاق الكاميرا</button>
+              <button type="button" class="btn btn-outline btn-sm" id="repeatSignPromptBtn">↻ أعد الإشارة</button>
+            </div>
+            <div class="note-box" style="margin-top:0.75rem;">
+              <strong>الإشارات المدعومة فعلياً:</strong> أهلاً/توقف بلطف، مفيش/لا، واحد/مساعدة، اثنان/سلام، موافق/تمام. لا يتم اختلاق أي معنى خارجها.
             </div>
           </div>
 
-          <div class="call-controls-bar">
-            <button type="button" class="call-btn cam-on" id="startCamBtn">📷 تشغيل الكاميرا</button>
-            <button type="button" class="call-btn cam-off" id="stopCamBtn">✖ إغلاق الكاميرا</button>
-            <button type="button" class="call-btn mic" id="micBtn">🎤 الميكروفون</button>
-            <button type="button" class="call-btn stop" id="stopAudioCallBtn">⏹ إيقاف الصوت</button>
-          </div>
-
-          <div class="subtitle-bar" aria-live="polite">
-            <div class="subtitle-row">
-              <span class="subtitle-tag">إشارتك / صوتك</span>
-              <span id="userSubtitleText">بانتظار إشارتك أو صوتك...</span>
+          <div>
+            <h3>2) من الكلام إلى لغة الإشارة + الصوت الشخصي</h3>
+            <div class="chip-row" style="margin-bottom:0.75rem;">
+              <button type="button" class="btn btn-blue" id="micBtn">🎤 تحدث الآن</button>
+              <button type="button" class="btn btn-primary" id="janaHelpBtn">💬 رد جني</button>
             </div>
-            <div class="subtitle-row">
-              <span class="subtitle-tag reply-tag">رد جني</span>
-              <span id="janaSubtitleText">أهلاً بيك، أنا جني.</span>
-            </div>
-          </div>
+            <div id="janaOutput" class="status-box" aria-live="polite">أهلاً بيك، أنا جني. موجودة هنا علشان أساعدك، وهنفهم بعض براحتنا.</div>
 
-          <div class="chip-row">
-            <span class="pose-pill" id="handPoseStatus" style="margin-top:0;">حالة المصنّف: الكاميرا متوقفة</span>
-            <button type="button" class="btn btn-outline btn-sm" id="repeatSignPromptBtn">↻ أعد الإشارة</button>
-            <button type="button" class="btn btn-outline btn-sm" id="retryModelBtn">↻ إعادة تحميل المجسم</button>
-          </div>
-
-          <div class="note-box">
-            <strong>الإشارات المدعومة فعلياً:</strong> أهلاً/توقف بلطف، مفيش/لا، واحد/مساعدة، اثنان/سلام، موافق/تمام.
-          </div>
-
-          <div class="grid-2" style="margin-top:0.25rem;">
-            <div class="card">
-              <h3>صوتك الشخصي (معاينة محلية + موافقة)</h3>
-              <label style="display:flex; gap:0.5rem; align-items:center; font-size:0.9rem;">
-                <input type="checkbox" id="voiceConsentCheck" style="width:auto;" />
-                <span>أوافق على استخدام ملفاتي الصوتية محلياً للمعاينة فقط.</span>
-              </label>
-              <input type="file" id="customVoiceFile" accept=".mp3,.wav,audio/*" />
-              <audio id="customVoicePlayer" controls style="width:100%; display:none;"></audio>
-              <button type="button" class="btn btn-outline btn-sm" id="clearVoiceBtn" style="align-self:flex-start; display:none;">🗑 حذف التسجيل المحلي</button>
-            </div>
-            <div class="card">
-              <h3>حالة الرد الفوري</h3>
-              <div id="janaOutput" class="status-box" aria-live="polite">أهلاً بيك، أنا جني. موجودة هنا علشان أساعدك، وهنفهم بعض براحتنا.</div>
-            </div>
+            <h3 style="margin-top:1.1rem;">صوتك الشخصي (معاينة محلية + موافقة)</h3>
+            <label style="display:flex; gap:0.5rem; align-items:center; font-size:0.9rem; margin-bottom:0.5rem;">
+              <input type="checkbox" id="voiceConsentCheck" style="width:auto;" />
+              <span>أوافق على استخدام ملفاتي الصوتية محلياً للمعاينة فقط.</span>
+            </label>
+            <input type="file" id="customVoiceFile" accept=".mp3,.wav,audio/*" />
+            <audio id="customVoicePlayer" controls style="width:100%; margin-top:0.5rem; display:none;"></audio>
+            <button type="button" class="btn btn-outline btn-sm" id="clearVoiceBtn" style="margin-top:0.5rem; display:none;">🗑 حذف التسجيل المحلي</button>
           </div>
         </div>
 
         <div style="margin-top:1.6rem;">
-          <h3>قاموس لغة الإشارة المصرية الموسّع</h3>
+          <h3>3) قاموس لغة الإشارة المصرية الموسّع</h3>
           <div class="grid-2" style="margin:0.5rem 0 0.75rem;">
             <input type="text" id="signSearch" placeholder="ابحث عن إشارة (أهلاً، شكراً، ماء، أمي، مدرسة، ألم، واحد)..." />
             <select id="signCategoryFilter" aria-label="تصنيف قاموس الإشارات">
@@ -502,654 +406,325 @@
   </footer>
 
   <dialog id="authDialog">
-    <h3 style="color:var(--purple); margin-bottom:0.5rem;">تسجيل الدخول / حساب جديد</h3>
-    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:0.75rem;">يُحفظ التقدم محلياً في المتصفح.</p>
-    <form id="authForm" style="display:grid; gap:0.65rem;">
-      <input type="text" id="authName" placeholder="الاسم" required />
-      <select id="authRole">
-        <option value="طالب / متعلم">طالب / متعلم</option>
-        <option value="ولي أمر">ولي أمر</option>
-        <option value="معلم / أخصائي">معلم / أخصائي</option>
-      </select>
-      <div class="chip-row">
-        <button type="submit" class="btn btn-purple btn-sm">حفظ</button>
-        <button type="button" class="btn btn-outline btn-sm" id="closeAuthBtn">إغلاق</button>
-      </div>
-    </form>
+    <h3 style="color:var(--purple); marg
+        <dialog id="authDialog">
+    <h3 style="color:var(--purple); margin-bottom:0.75rem;">تسجيل الدخول</h3>
+    <label>الاسم</label>
+    <input type="text" id="authName" placeholder="اكتب اسمك" style="margin:0.35rem 0 0.75rem;" />
+    <label>البريد الإلكتروني</label>
+    <input type="email" id="authEmail" placeholder="example@mail.com" style="margin:0.35rem 0 1rem;" />
+    <div class="chip-row">
+      <button type="button" class="btn btn-purple" id="saveAuthBtn">حفظ</button>
+      <button type="button" class="btn btn-outline" id="closeAuthBtn">إغلاق</button>
+    </div>
+    <p id="authMsg" style="margin-top:0.75rem; font-weight:700;"></p>
   </dialog>
 
-  <script>
-    const STORAGE_KEY = 'negdar_smart_v2';
-    const state = {
-      stars: 0, points: 0, fontScale: 1, highContrast: false,
-      completedLectures: [], completedSectionQuizzes: [], user: null
-    };
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (saved) Object.assign(state, saved);
-    } catch (_) {}
+<script>
+const $ = id => document.getElementById(id);
+let stars = +(localStorage.getItem('negdarStars') || 0);
+let points = +(localStorage.getItem('negdarPoints') || 0);
+let fontScale = 1, voiceRate = 0.9;
 
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-      renderScores();
+function saveScore(addStars = 0, addPoints = 0) {
+  stars += addStars; points += addPoints;
+  localStorage.setItem('negdarStars', stars);
+  localStorage.setItem('negdarPoints', points);
+  $('starsCount').textContent = stars;
+  $('pointsCount').textContent = points;
+}
+saveScore();
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ar-EG'; u.rate = voiceRate;
+  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('ar'));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+
+$('fontUpBtn').onclick = () => { fontScale = Math.min(1.4, fontScale + 0.1); document.documentElement.style.setProperty('--font-scale', fontScale); };
+$('fontDownBtn').onclick = () => { fontScale = Math.max(0.8, fontScale - 0.1); document.documentElement.style.setProperty('--font-scale', fontScale); };
+$('contrastBtn').onclick = () => document.body.classList.toggle('high-contrast');
+$('greetAudioBtn').onclick = () => speak('أهلاً بك في نقدر الذكي. معاً نقدر ونصنع الفرق.');
+$('heroVoiceBtn').onclick = () => speak('أهلاً بيك، أنا جني. موجودة هنا علشان أساعدك، وهنفهم بعض براحتنا.');
+$('stopAudioBtn').onclick = () => speechSynthesis.cancel();
+$('stopTtsBtn').onclick = () => speechSynthesis.cancel();
+$('speakTtsBtn').onclick = () => { const t = $('ttsInput').value.trim(); if (t) speak(t); };
+$('voiceRate').oninput = e => { voiceRate = +e.target.value; $('rateLabel').textContent = voiceRate.toFixed(1); };
+
+$('replaySignBtn').onclick = () => { const img = $('heroJanaImg'); img.classList.remove('signing'); void img.offsetWidth; img.classList.add('signing'); };
+$('slowSignBtn').onclick = () => { $('heroJanaImg').style.animationDuration = '2.4s'; speak('تم إبطاء الحركة'); };
+
+const letters = ['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','هـ','و','ي','٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+letters.forEach(ch => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.textContent = ch;
+  b.onclick = () => speak(ch);
+  $('audioLetters').appendChild(b);
+});
+
+let stream = null, hands = null, camRunning = false, lastSign = '', lastSignTime = 0;
+function countFingers(lm) {
+  let count = 0;
+  [[8,6],[12,10],[16,14],[20,18]].forEach(([tip,pip]) => { if (lm[tip].y < lm[pip].y) count++; });
+  if (Math.abs(lm[4].x - lm[3].x) > 0.04) count++;
+  return count;
+}
+const signMap = {0:'مفيش / لا', 1:'واحد / مساعدة', 2:'اثنان / سلام', 5:'أهلاً / توقف بلطف'};
+function onHandResults(results) {
+  const canvas = $('handCanvas'), ctx = canvas.getContext('2d');
+  canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if (!results.multiHandLandmarks || !results.multiHandLandmarks.length) {
+    $('handPoseStatus').textContent = 'حالة المصنّف: مش شايفة إيد، قرّب إيدك من الكاميرا';
+    return;
+  }
+  const lm = results.multiHandLandmarks[0];
+  ctx.fillStyle = '#f97316';
+  lm.forEach(p => { ctx.beginPath(); ctx.arc(p.x*canvas.width, p.y*canvas.height, 4, 0, Math.PI*2); ctx.fill(); });
+  const n = countFingers(lm);
+  const meaning = signMap[n];
+  if (meaning) {
+    $('handPoseStatus').textContent = 'الإشارة: ' + meaning;
+    $('janaOutput').textContent = meaning;
+    const now = Date.now();
+    if (meaning !== lastSign || now - lastSignTime > 4000) {
+      lastSign = meaning; lastSignTime = now; speak(meaning);
     }
-    function renderScores() {
-      document.getElementById('starsCount').textContent = state.stars;
-      document.getElementById('pointsCount').textContent = state.points;
-      const sum = document.getElementById('completedLecturesSummary');
-      if (sum) sum.textContent = `المحاضرات المكتملة: ${state.completedLectures.length}`;
+  } else {
+    $('handPoseStatus').textContent = 'الإشارة مش واضحة، أعد الإشارة براحة';
+  }
+}
+async function sendFrame() {
+  if (!camRunning) return;
+  try { await hands.send({image: $('cameraFeed')}); } catch(e) {}
+  requestAnimationFrame(sendFrame);
+}
+$('startCamBtn').onclick = async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}, audio:false});
+    $('cameraFeed').srcObject = stream;
+    if (typeof Hands !== 'undefined' && !hands) {
+      hands = new Hands({locateFile: f => 'https://cdn.jsdelivr.net/npm/@mediapipe/hands/' + f});
+      hands.setOptions({maxNumHands:1, modelComplexity:0, minDetectionConfidence:0.6, minTrackingConfidence:0.6});
+      hands.onResults(onHandResults);
     }
-    function awardReward(stars, points) {
-      state.stars += stars; state.points += points; saveState();
-    }
-    function applyA11y() {
-      document.documentElement.style.setProperty('--font-scale', state.fontScale);
-      document.body.classList.toggle('high-contrast', state.highContrast);
-      document.getElementById('rateLabel').textContent = document.getElementById('voiceRate').value;
-    }
+    camRunning = true;
+    $('handPoseStatus').textContent = 'حالة المصنّف: الكاميرا شغالة، ارفع إيدك قدام الكاميرا';
+    if (hands) sendFrame();
+  } catch(e) {
+    $('handPoseStatus').textContent = 'مش قادرة أشغّل الكاميرا، اتأكد من إذن الكاميرا';
+  }
+};
+$('stopCamBtn').onclick = () => {
+  camRunning = false;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  $('cameraFeed').srcObject = null;
+  $('handPoseStatus').textContent = 'حالة المصنّف: الكاميرا متوقفة';
+};
+$('repeatSignPromptBtn').onclick = () => { $('janaOutput').textContent = 'أعد الإشارة براحة، أنا مركزة معاك.'; speak('أعد الإشارة براحة'); };
 
-    function pickArabicFemaleVoice() {
-      if (!('speechSynthesis' in window)) return null;
-      const voices = speechSynthesis.getVoices() || [];
-      const arVoices = voices.filter(v => /^ar(-|_|$)/i.test(v.lang));
-      if (!arVoices.length) return null;
-      const femaleRx = /(female|woman|girl|salma|zeina|naima|hoda|laila|mariam|fatima|tala|sana|yasmin|عربية)/i;
-      return arVoices.find(v => femaleRx.test(v.name)) || arVoices[0];
-    }
+$('micBtn').onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { $('janaOutput').textContent = 'الميكروفون مش مدعوم في المتصفح ده، جرّب كروم.'; return; }
+  const rec = new SR(); rec.lang = 'ar-EG'; rec.interimResults = false;
+  $('janaOutput').textContent = 'بسمعك... اتكلم دلوقتي';
+  rec.onresult = e => {
+    const text = e.results[0][0].transcript;
+    $('janaOutput').textContent = 'انت قلت: ' + text;
+    speak('انت قلت ' + text);
+  };
+  rec.onerror = () => $('janaOutput').textContent = 'مسمعتش كويس، جرّب تاني.';
+  rec.start();
+};
+$('janaHelpBtn').onclick = () => {
+  const msg = 'أنا جني، أقدر أساعدك في الحروف والأرقام ولغة الإشارة والألعاب. اختار قسم وابدأ براحتك.';
+  $('janaOutput').textContent = msg; speak(msg);
+};
 
-    function speak(text, onStart, onEnd) {
-      if (!('speechSynthesis' in window)) {
-        if (onEnd) onEnd();
-        return;
-      }
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ar-EG';
-      const voice = pickArabicFemaleVoice();
-      if (voice) u.voice = voice;
-      u.rate = parseFloat(document.getElementById('voiceRate').value || '0.95');
-      u.pitch = 1.12;
-      if (onStart) u.onstart = onStart;
-      if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
-      speechSynthesis.speak(u);
-    }
+let voiceURL = null;
+$('customVoiceFile').onchange = e => {
+  if (!$('voiceConsentCheck').checked) { alert('فعّل الموافقة الأول'); e.target.value=''; return; }
+  const file = e.target.files[0]; if (!file) return;
+  if (voiceURL) URL.revokeObjectURL(voiceURL);
+  voiceURL = URL.createObjectURL(file);
+  $('customVoicePlayer').src = voiceURL;
+  $('customVoicePlayer').style.display = 'block';
+  $('clearVoiceBtn').style.display = 'inline-flex';
+};
+$('clearVoiceBtn').onclick = () => {
+  if (voiceURL) URL.revokeObjectURL(voiceURL);
+  voiceURL = null; $('customVoiceFile').value = '';
+  $('customVoicePlayer').style.display = 'none';
+  $('clearVoiceBtn').style.display = 'none';
+};
 
-    if ('speechSynthesis' in window) {
-      speechSynthesis.getVoices();
-      speechSynthesis.onvoiceschanged = () => pickArabicFemaleVoice();
-    }
+const signDict = [
+  {word:'أهلاً', cat:'تحيات', emoji:'👋', desc:'ارفع إيدك المفتوحة وحرّكها يمين وشمال بلطف.'},
+  {word:'شكراً', cat:'تحيات', emoji:'🙏', desc:'قرّب إيدك من دقنك وحرّكها لقدام.'},
+  {word:'سلام', cat:'تحيات', emoji:'✌️', desc:'ارفع صباعين على شكل حرف V.'},
+  {word:'موافق / تمام', cat:'تحيات', emoji:'👍', desc:'ارفع الإبهام لفوق.'},
+  {word:'لا / مفيش', cat:'تحيات', emoji:'✊', desc:'اقفل إيدك على شكل قبضة.'},
+  {word:'ماء', cat:'احتياجات', emoji:'💧', desc:'اعمل حركة الشرب بإيدك قدام بُقك.'},
+  {word:'أكل', cat:'احتياجات', emoji:'🍽️', desc:'قرّب صوابعك من بُقك كأنك بتاكل.'},
+  {word:'ألم', cat:'احتياجات', emoji:'🤕', desc:'شاور على مكان الألم وحرّك صباعين قريب منه.'},
+  {word:'مساعدة', cat:'احتياجات', emoji:'🆘', desc:'ارفع صباع واحد واطلب المساعدة بوضوح.'},
+  {word:'أمي', cat:'أسرة', emoji:'👩', desc:'المس خدك بإبهامك بلطف.'},
+  {word:'أبي', cat:'أسرة', emoji:'👨', desc:'المس جبهتك بإبهامك.'},
+  {word:'مدرسة', cat:'تعليم', emoji:'🏫', desc:'صفّق إيديك فوق بعض مرتين.'},
+  {word:'كتاب', cat:'تعليم', emoji:'📖', desc:'حط كفوفك على بعض وافتحهم زي الكتاب.'},
+  {word:'واحد', cat:'أرقام', emoji:'☝️', desc:'ارفع صباع السبابة.'},
+  {word:'اثنان', cat:'أرقام', emoji:'✌️', desc:'ارفع السبابة والوسطى.'},
+  {word:'ثلاثة', cat:'أرقام', emoji:'🤟', desc:'ارفع تلات صوابع.'}
+];
+[...new Set(signDict.map(s => s.cat))].forEach(cat => {
+  const o = document.createElement('option'); o.value = cat; o.textContent = cat;
+  $('signCategoryFilter').appendChild(o);
+});
+function renderSigns() {
+  const q = $('signSearch').value.trim(), cat = $('signCategoryFilter').value;
+  $('signDictGrid').innerHTML = '';
+  signDict.filter(s => (cat==='الكل' || s.cat===cat) && (!q || s.word.includes(q))).forEach(s => {
+    const d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = '<div class="card-thumb">' + s.emoji + '</div><h3>' + s.word + '</h3><p>' + s.desc + '</p>';
+    const b = document.createElement('button'); b.className='btn btn-purple btn-sm'; b.textContent='🔊 اسمع الكلمة';
+    b.onclick = () => speak(s.word);
+    d.appendChild(b); $('signDictGrid').appendChild(d);
+  });
+  if (!$('signDictGrid').children.length) $('signDictGrid').innerHTML = '<p>مش لاقية الإشارة دي، جرّب كلمة تانية.</p>';
+}
+$('signSearch').oninput = renderSigns;
+$('signCategoryFilter').onchange = renderSigns;
+renderSigns();
 
-    document.getElementById('fontUpBtn').onclick = () => { state.fontScale = Math.min(1.35, +(state.fontScale + 0.1).toFixed(2)); applyA11y(); saveState(); };
-    document.getElementById('fontDownBtn').onclick = () => { state.fontScale = Math.max(0.85, +(state.fontScale - 0.1).toFixed(2)); applyA11y(); saveState(); };
-    document.getElementById('contrastBtn').onclick = () => { state.highContrast = !state.highContrast; applyA11y(); saveState(); };
-    document.getElementById('greetAudioBtn').onclick = () => speak('أهلاً بك في نقدر الذكي. معاً، نقدر... ونصنع الفرق.');
-    document.getElementById('heroVoiceBtn').onclick = () => speak('أهلاً بك في نقدر الذكي. أنا جني، وسأساعدك بالصوت ولغة الإشارة.');
-    const stopAllSpeech = () => {
-      if ('speechSynthesis' in window) speechSynthesis.cancel();
-      window.dispatchEvent(new CustomEvent('jana:stop'));
-    };
-    document.getElementById('stopAudioBtn').onclick = stopAllSpeech;
-    document.getElementById('stopAudioCallBtn').onclick = stopAllSpeech;
+let mathA = 3, mathB = 2;
+function newMath() {
+  mathA = Math.floor(Math.random()*9)+1; mathB = Math.floor(Math.random()*9)+1;
+  $('mathQuestion').textContent = 'كم يساوي ' + mathA + ' + ' + mathB + ' ؟';
+  $('mathAnswer').value = ''; $('mathFeedback').style.display = 'none';
+}
+$('newMathBtn').onclick = newMath;
+$('checkMathBtn').onclick = () => {
+  const ok = +$('mathAnswer').value === mathA + mathB;
+  $('mathFeedback').style.display = 'block';
+  $('mathFeedback').textContent = ok ? 'برافو! إجابة صحيحة ⭐' : 'قربت! جرّب تاني براحة.';
+  speak($('mathFeedback').textContent);
+  if (ok) saveScore(1, 10);
+};
 
-    const heroImg = document.getElementById('heroJanaImg');
-    let slowSign = false;
-    document.getElementById('replaySignBtn').onclick = () => {
-      heroImg.classList.remove('signing'); void heroImg.offsetWidth; heroImg.classList.add('signing');
-      setTimeout(() => heroImg.classList.remove('signing'), slowSign ? 4200 : 2500);
-    };
-    document.getElementById('slowSignBtn').onclick = () => {
-      slowSign = !slowSign;
-      heroImg.style.animationDuration = slowSign ? '7s' : '3.6s';
-    };
+[['أحمر','🔴'],['أزرق','🔵'],['أخضر','🟢'],['أصفر','🟡'],['برتقالي','🟠'],['بنفسجي','🟣'],['دائرة','⭕'],['مربع','⬛'],['مثلث','🔺'],['نجمة','⭐']].forEach(([name,emoji]) => {
+  const b = document.createElement('button'); b.className='chip'; b.textContent = emoji + ' ' + name;
+  b.onclick = () => speak(name);
+  $('colorsShapesRow').appendChild(b);
+});
 
-    const audioItems = ['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','هـ','و','ي','1','2','3','4','5'];
-    const audioLettersEl = document.getElementById('audioLetters');
-    audioItems.forEach(ch => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.textContent = ch;
-      b.onclick = () => { speak(ch); awardReward(0, 2); };
-      audioLettersEl.appendChild(b);
-    });
-    document.getElementById('voiceRate').oninput = applyA11y;
-    document.getElementById('speakTtsBtn').onclick = () => {
-      const t = document.getElementById('ttsInput').value.trim();
-      if (t) speak(t);
-    };
-    document.getElementById('stopTtsBtn').onclick = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); };
-
-    const signDict = [
-      { word: 'أهلاً / مرحباً', cat: 'التحية', desc: 'تحريك راحة اليد المفتوحة بلطف نحو الخارج.' },
-      { word: 'شكراً', cat: 'التحية', desc: 'لمس الذقن بأطراف الأصابع ثم تحريك اليد للأمام.' },
-      { word: 'نعم / موافق', cat: 'التواصل', desc: 'إيماءة رأس واضحة مع قبضة خفيفة أو إشارة موافقة.' },
-      { word: 'لا / مفيش', cat: 'التواصل', desc: 'تحريك السبابة أو اليد يميناً ويساراً برفق.' },
-      { word: 'مساعدة', cat: 'الاحتياجات', desc: 'وضع اليد المفتوحة أسفل القبضة ورفعهما معاً.' },
-      { word: 'ماء', cat: 'الاحتياجات', desc: 'إشارة الكوب بثلاث أصابع نحو الفم.' },
-      { word: 'أمي', cat: 'الأسرة', desc: 'لمس الإبهام للذقن أو الخد بحنان.' },
-      { word: 'مدرسة', cat: 'التعليم', desc: 'ضم الكفين كفتح كتاب ثم الإشارة للتعلم.' },
-      { word: 'ألم', cat: 'الصحة', desc: 'الإشارة بالسبابتين نحو موضع الألم.' },
-      { word: 'واحد', cat: 'الأرقام', desc: 'رفع السبابة فقط بوضوح.' }
-    ];
-    const catSelect = document.getElementById('signCategoryFilter');
-    [...new Set(signDict.map(x => x.cat))].forEach(c => {
-      const o = document.createElement('option'); o.value = c; o.textContent = c; catSelect.appendChild(o);
-    });
-    function renderSignDict() {
-      const q = document.getElementById('signSearch').value.trim();
-      const cat = catSelect.value;
-      const grid = document.getElementById('signDictGrid');
-      grid.innerHTML = '';
-      signDict.filter(item => (cat === 'الكل' || item.cat === cat) && (!q || item.word.includes(q) || item.desc.includes(q)))
-        .forEach(item => {
-          const card = document.createElement('div');
-          card.className = 'card';
-          card.innerHTML = `<strong>${item.word}</strong><span style="font-size:0.82rem;color:var(--purple);font-weight:700;">${item.cat}</span><p style="font-size:0.92rem;color:var(--muted);">${item.desc}</p>`;
-          const btn = document.createElement('button');
-          btn.type = 'button'; btn.className = 'btn btn-outline btn-sm'; btn.textContent = '🔊 نطق + إشارة جني';
-          btn.onclick = () => {
-            document.getElementById('janaOutput').textContent = `${item.word}: ${item.desc}`;
-            window.dispatchEvent(new CustomEvent('jana:speak-sign', { detail: { text: item.word } }));
-          };
-          card.appendChild(btn); grid.appendChild(card);
-        });
-    }
-    document.getElementById('signSearch').oninput = renderSignDict;
-    catSelect.onchange = renderSignDict;
-    renderSignDict();
-
-    const videoEl = document.getElementById('cameraFeed');
-    const handCanvas = document.getElementById('handCanvas');
-    const handCtx = handCanvas.getContext('2d');
-    const poseStatus = document.getElementById('handPoseStatus');
-    let camStream = null, camRaf = null, handsInstance = null, camActive = false, lastSpokenPose = '', lastSpokenAt = 0;
-
-    function classifyHandPose(lm) {
-      const tipIds = [8, 12, 16, 20];
-      const ext = tipIds.map(t => lm[t].y < lm[t - 2].y - 0.03);
-      const thumbExt = Math.hypot(lm[4].x - lm[17].x, lm[4].y - lm[17].y) > Math.hypot(lm[3].x - lm[17].x, lm[3].y - lm[17].y) * 1.12;
-      const count = ext.filter(Boolean).length;
-      if (count === 0 && !thumbExt) return { label: 'مفيش / لا', confidence: 0.86 };
-      if (count === 1 && ext[0] && !ext[1] && !ext[2] && !ext[3]) return { label: 'واحد / مساعدة', confidence: 0.88 };
-      if (count === 2 && ext[0] && ext[1] && !ext[2] && !ext[3]) return { label: 'اثنان / سلام', confidence: 0.86 };
-      if (count >= 4 && thumbExt) return { label: 'أهلاً / توقف بلطف', confidence: 0.85 };
-      if (thumbExt && count <= 1) return { label: 'موافق / تمام', confidence: 0.84 };
-      return null;
-    }
-
-    async function startCamera() {
-      if (camActive) return;
-      try {
-        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 }, audio: false });
-        videoEl.srcObject = camStream;
-        await videoEl.play();
-        camActive = true;
-        poseStatus.textContent = 'حالة المصنّف: جاري التحميل...';
-        if (window.Hands && !handsInstance) {
-          handsInstance = new window.Hands({ locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}` });
-          handsInstance.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.7, minTrackingConfidence: 0.65 });
-          handsInstance.onResults(res => {
-            handCanvas.width = videoEl.videoWidth || 640;
-            handCanvas.height = videoEl.videoHeight || 480;
-            handCtx.clearRect(0, 0, handCanvas.width, handCanvas.height);
-            const lm = res.multiHandLandmarks && res.multiHandLandmarks[0];
-            if (!lm) { poseStatus.textContent = 'حالة المصنّف: لم يتم رصد يد — قرّب يدك بوضوح'; return; }
-            handCtx.fillStyle = '#22c55e';
-            lm.forEach(p => { handCtx.beginPath(); handCtx.arc(p.x * handCanvas.width, p.y * handCanvas.height, 5, 0, Math.PI * 2); handCtx.fill(); });
-            const match = classifyHandPose(lm);
-            if (!match) { poseStatus.textContent = 'حالة المصنّف: الإشارة غير واضحة — أعد الإشارة'; return; }
-            poseStatus.textContent = `حالة المصنّف: ${match.label} (${Math.round(match.confidence * 100)}%)`;
-            const now = Date.now();
-            if (match.label !== lastSpokenPose || now - lastSpokenAt > 3500) {
-              lastSpokenPose = match.label; lastSpokenAt = now;
-              window.dispatchEvent(new CustomEvent('jana:sign-detected', { detail: { message: match.label } }));
-            }
-          });
-        }
-        const loop = async () => {
-          if (!camActive) return;
-          if (handsInstance && videoEl.readyState >= 2) { try { await handsInstance.send({ image: videoEl }); } catch (_) {} }
-          camRaf = requestAnimationFrame(loop);
-        };
-        loop();
-      } catch (_) { poseStatus.textContent = 'تعذر تشغيل الكاميرا — تأكد من الأذونات.'; }
-    }
-    function stopCamera() {
-      camActive = false;
-      if (camRaf) cancelAnimationFrame(camRaf);
-      if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
-      handCtx.clearRect(0, 0, handCanvas.width, handCanvas.height);
-      poseStatus.textContent = 'حالة المصنّف: الكاميرا متوقفة';
-    }
-    document.getElementById('startCamBtn').onclick = startCamera;
-    document.getElementById('stopCamBtn').onclick = stopCamera;
-    document.getElementById('repeatSignPromptBtn').onclick = () => { lastSpokenPose = ''; poseStatus.textContent = 'حالة المصنّف: أعد الإشارة بوضوح أمام الكاميرا'; };
-
-    const voiceCheck = document.getElementById('voiceConsentCheck');
-    const voiceFile = document.getElementById('customVoiceFile');
-    const voicePlayer = document.getElementById('customVoicePlayer');
-    const clearVoiceBtn = document.getElementById('clearVoiceBtn');
-    let voiceUrl = null;
-    voiceFile.onchange = () => {
-      const f = voiceFile.files && voiceFile.files[0];
-      if (!f) return;
-      if (!voiceCheck.checked) { alert('يرجى الموافقة أولاً على استخدام الملف الصوتي محلياً للمعاينة.'); voiceFile.value = ''; return; }
-      if (voiceUrl) URL.revokeObjectURL(voiceUrl);
-      voiceUrl = URL.createObjectURL(f);
-      voicePlayer.src = voiceUrl; voicePlayer.style.display = 'block'; clearVoiceBtn.style.display = 'inline-flex';
-    };
-    clearVoiceBtn.onclick = () => {
-      if (voiceUrl) URL.revokeObjectURL(voiceUrl);
-      voiceUrl = null; voicePlayer.removeAttribute('src'); voicePlayer.style.display = 'none'; clearVoiceBtn.style.display = 'none'; voiceFile.value = '';
-    };
-
-    let mathAns = 5;
-    function newMath() {
-      const a = Math.floor(Math.random() * 6) + 1, b = Math.floor(Math.random() * 5) + 1;
-      mathAns = a + b;
-      document.getElementById('mathQuestion').textContent = `كم يساوي ${a} + ${b} ؟`;
-      document.getElementById('mathAnswer').value = '';
-      document.getElementById('mathFeedback').style.display = 'none';
-    }
-    document.getElementById('newMathBtn').onclick = newMath;
-    document.getElementById('checkMathBtn').onclick = () => {
-      const v = Number(document.getElementById('mathAnswer').value), fb = document.getElementById('mathFeedback');
-      fb.style.display = 'block';
-      if (v === mathAns) { fb.textContent = 'أحسنت! إجابة صحيحة 🎉 +1 نجمة'; awardReward(1, 10); }
-      else { fb.textContent = 'محاولة جيدة! جرّب مرة أخرى بهدوء.'; awardReward(0, 2); }
-    };
-
-    const colorsShapes = [['أحمر 🔴','اللون الأحمر'],['أزرق 🔵','اللون الأزرق'],['دائرة ⭕','شكل الدائرة'],['نجمة ⭐','شكل النجمة']];
-    const csRow = document.getElementById('colorsShapesRow');
-    colorsShapes.forEach(([label, say]) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label;
-      b.onclick = () => { speak(say); awardReward(0, 2); }; csRow.appendChild(b);
-    });
-
-    const memCards = ['🍎','🍎','⭐','⭐','🐶','🐶','🎈','🎈'].sort(() => Math.random() - 0.5);
-    const memBoard = document.getElementById('memoryBoard');
-    let flipped = [], matchedCount = 0;
-    memCards.forEach(sym => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.style.height = '54px'; b.style.fontSize = '1.3rem'; b.textContent = '؟';
-      b.onclick = () => {
-        if (b.dataset.done || flipped.includes(b) || flipped.length === 2) return;
-        b.textContent = sym; flipped.push(b);
-        if (flipped.length === 2) {
-          const [a, c] = flipped;
-          if (a.dataset.sym === c.dataset.sym) {
-            a.dataset.done = c.dataset.done = '1'; matchedCount += 2; flipped = [];
-            document.getElementById('memoryStatus').textContent = matchedCount === memCards.length ? 'رائع! أكملت اللعبة 🌟' : `تمت المطابقة (${matchedCount}/${memCards.length})`;
-            if (matchedCount === memCards.length) awardReward(2, 20);
-          } else { setTimeout(() => { a.textContent = c.textContent = '؟'; flipped = []; }, 650); }
-        }
-      };
-      b.dataset.sym = sym; memBoard.appendChild(b);
-    });
-
-    const lectures = [
-      { id: 'l1', cat: 'الإعاقة البصرية', title: 'أساسيات القراءة الصوتية والتنقل', summary: 'تدريب المتعلم على الاستماع للفقرات القصيرة واستخدام الاختصارات.' },
-      { id: 'l2', cat: 'الإعاقة السمعية', title: 'مقدمة في لغة الإشارة المصرية', summary: 'التحيات الأساسية والاحتياجات اليومية مع جني.' },
-      { id: 'l3', cat: 'صعوبات التعلم', title: 'تقسيم المهام التعليمية', summary: 'تحويل الدرس الكبير إلى خطوات قصيرة ومكافآت واضحة.' },
-      { id: 'l4', cat: 'الإرشاد الأسري', title: 'دعم الثقة بالنفس في المنزل', summary: 'تشجيع المحاولة وتجنب المقارنات.' }
-    ];
-    let activeCat = 'الكل';
-    const catsEl = document.getElementById('lectureCats');
-    ['الكل', ...new Set(lectures.map(l => l.cat))].forEach(c => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = `chip ${c === activeCat ? 'active' : ''}`; b.textContent = c;
-      b.onclick = () => { activeCat = c; [...catsEl.children].forEach(x => x.classList.toggle('active', x === b)); renderLectures(); };
-      catsEl.appendChild(b);
-    });
-    function renderLectures() {
-      const grid = document.getElementById('lecturesGrid'); grid.innerHTML = '';
-      lectures.filter(l => activeCat === 'الكل' || l.cat === activeCat).forEach(l => {
-        const done = state.completedLectures.includes(l.id);
-        const card = document.createElement('article'); card.className = 'card';
-        card.innerHTML = `<span style="font-size:0.82rem;color:var(--purple);font-weight:700;">${l.cat}</span><h3>${l.title}</h3><p style="color:var(--muted);">${l.summary}</p>`;
-        const row = document.createElement('div'); row.className = 'chip-row';
-        const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'btn btn-blue btn-sm'; listen.textContent = '🔊 استمع';
-        listen.onclick = () => speak(`${l.title}. ${l.summary}`);
-        const complete = document.createElement('button'); complete.type = 'button'; complete.className = done ? 'btn btn-outline btn-sm' : 'btn btn-primary btn-sm';
-        complete.textContent = done ? '✓ مكتملة' : 'إتمام المحاضرة';
-        complete.onclick = () => { if (!done) { state.completedLectures.push(l.id); awardReward(1, 15); renderLectures(); } };
-        row.append(listen, complete); card.appendChild(row); grid.appendChild(card);
-      });
-    }
-    renderLectures();
-
-    const sectionQuizzes = [
-      { id: 'sq1', section: 'اختبار قسم البصرية', q: 'ما الأداة الأنسب لقراءة نص طويل صوتياً؟', opts: ['قارئ النصوص الصوتي', 'إخفاء النص'], ans: 0 },
-      { id: 'sq2', section: 'اختبار قسم السمعية', q: 'ماذا تفعل جني عند عدم وضوح الإشارة؟', opts: ['تخترع معنى عشوائياً', 'تطلب إعادة الإشارة بلطف'], ans: 1 }
-    ];
-    const sqWrap = document.getElementById('sectionQuizzesWrap');
-    sectionQuizzes.forEach(sq => {
-      const box = document.createElement('div'); box.className = 'section-quiz-box';
-      box.innerHTML = `<strong>${sq.section}</strong><p>${sq.q}</p>`;
-      const row = document.createElement('div'); row.className = 'chip-row';
-      const fb = document.createElement('div'); fb.className = 'status-box'; fb.style.display = 'none';
-      sq.opts.forEach((opt, idx) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = opt;
-        b.onclick = () => {
-          fb.style.display = 'block';
-          if (idx === sq.ans) {
-            fb.textContent = 'أحسنت! إجابة صحيحة.';
-            if (!state.completedSectionQuizzes.includes(sq.id)) { state.completedSectionQuizzes.push(sq.id); awardReward(1, 10); }
-          } else fb.textContent = 'جرّب الخيار الآخر.';
-        };
-        row.appendChild(b);
-      });
-      box.append(row, fb); sqWrap.appendChild(box);
-    });
-
-    const quizData = [
-      { q: 'ما شعار منصة نقدر الذكي؟', opts: ['معاً نقدر ونصنع الفرق', 'حفظ فقط'], ans: 0 },
-      { q: 'كيف ندعم المتعلم في أنشطة الحساب؟', opts: ['خطوات بسيطة ومشجعة', 'الضغط والسرعة'], ans: 0 }
-    ];
-    let qIdx = 0;
-    function renderQuiz() {
-      const item = quizData[qIdx % quizData.length];
-      document.getElementById('quizQuestion').textContent = item.q;
-      const opts = document.getElementById('quizOptions'); opts.innerHTML = '';
-      const fb = document.getElementById('quizFeedback'); fb.style.display = 'none';
-      item.opts.forEach((o, i) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = o;
-        b.onclick = () => { fb.style.display = 'block'; fb.textContent = i === item.ans ? 'ممتاز! إجابة صحيحة ⭐' : 'محاولة جيدة، جرّب السؤال التالي.'; if (i === item.ans) awardReward(1, 10); };
-        opts.appendChild(b);
-      });
-    }
-    document.getElementById('nextQuizBtn').onclick = () => { qIdx++; renderQuiz(); };
-    renderQuiz();
-
-    const dlg = document.getElementById('authDialog');
-    document.getElementById('openAuthBtn').onclick = () => dlg.showModal();
-    document.getElementById('closeAuthBtn').onclick = () => dlg.close();
-    document.getElementById('authForm').onsubmit = e => {
-      e.preventDefault();
-      state.user = { name: document.getElementById('authName').value.trim(), role: document.getElementById('authRole').value };
-      saveState(); dlg.close();
-      document.getElementById('openAuthBtn').textContent = state.user.name;
-    };
-    if (state.user && state.user.name) document.getElementById('openAuthBtn').textContent = state.user.name;
-    document.getElementById('printGuideBtn').onclick = () => window.print();
-    applyA11y(); renderScores();
-  </script>
-
-  <script type="module">
-    import * as THREE from 'three';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-    import { JanaAvatar } from './avatar.js';
-
-    const callStage = document.getElementById('callStage');
-    const canvas3d = document.getElementById('jana3dCanvas');
-    const status3d = document.getElementById('jana3dStatus');
-    const callDot = document.getElementById('callDot');
-    const callTimer = document.getElementById('callTimer');
-    const userSubtitleText = document.getElementById('userSubtitleText');
-    const janaSubtitleText = document.getElementById('janaSubtitleText');
-    const janaOutput = document.getElementById('janaOutput');
-    const micBtn = document.getElementById('micBtn');
-    const retryModelBtn = document.getElementById('retryModelBtn');
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 200);
-    const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    function resize3d() {
-      const w = callStage.clientWidth || 480;
-      const h = callStage.clientHeight || 420;
-      camera.aspect = w / Math.max(h, 1);
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h, false);
-    }
-    resize3d();
-    window.addEventListener('resize', resize3d);
-
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x334155, 1.45);
-    scene.add(hemiLight);
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
-    keyLight.position.set(2, 4, 4);
-    scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x93c5fd, 1.0);
-    rimLight.position.set(-3, 2, -2);
-    scene.add(rimLight);
-
-    const avatar = new JanaAvatar(scene);
-    let headBone = null, chestBone = null, leftArmBone = null, rightArmBone = null;
-    let activeSignKey = null, signUntil = 0, isSending = false;
-
-    let callSeconds = 0;
-    setInterval(() => {
-      callSeconds++;
-      const mm = String(Math.floor(callSeconds / 60)).padStart(2, '0');
-      const ss = String(callSeconds % 60).padStart(2, '0');
-      callTimer.textContent = `${mm}:${ss}`;
-    }, 1000);
-
-    function frameModelToCamera(root) {
-      const box = new THREE.Box3().setFromObject(root);
-      if (box.isEmpty()) return;
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
-      const targetY = center.y + size.y * 0.14;
-      const maxDim = Math.max(size.x * 1.15, size.y * 0.82, size.z);
-      const fovRad = THREE.MathUtils.degToRad(camera.fov);
-      const dist = (maxDim / (2 * Math.tan(fovRad / 2))) * 1.38;
-      camera.position.set(center.x, targetY, center.z + Math.max(dist, 0.85));
-      camera.lookAt(center.x, targetY, center.z);
-      keyLight.position.set(center.x + size.x * 1.5, center.y + size.y * 1.6, center.z + dist);
-    }
-
-    function findBones(root) {
-      headBone = chestBone = leftArmBone = rightArmBone = null;
-      root.traverse(obj => {
-        if (!obj.isBone) return;
-        const n = (obj.name || '').toLowerCase();
-        if (!headBone && (n.includes('head') || n.includes('neck'))) headBone = obj;
-        if (!chestBone && (n.includes('spine') || n.includes('chest') || n.includes('upperchest'))) chestBone = obj;
-        if (!leftArmBone && (n.includes('leftarm') || n.includes('left_arm') || n.includes('arm_l') || n.includes('shoulder_l'))) leftArmBone = obj;
-        if (!rightArmBone && (n.includes('rightarm') || n.includes('right_arm') || n.includes('arm_r') || n.includes('shoulder_r'))) rightArmBone = obj;
-      });
-    }
-
-    async function loadJanaModelOnce() {
-      callStage.classList.remove('fallback-active');
-      status3d.textContent = 'جاري تحميل /jana.glb...';
-      try {
-        const loader = new GLTFLoader();
-        const gltf = await new Promise((resolve, reject) => loader.load('/jana.glb', resolve, undefined, reject));
-        if (avatar.model) scene.remove(avatar.model);
-        avatar.model = gltf.scene;
-        avatar.model.position.set(0, 0, 0);
-        scene.add(avatar.model);
-        avatar.mixer = new THREE.AnimationMixer(avatar.model);
-        avatar.actions.clear();
-        const names = [];
-        for (const clip of gltf.animations || []) {
-          const action = avatar.mixer.clipAction(clip);
-          avatar.actions.set(clip.name, action);
-          avatar.actions.set(clip.name.toLowerCase(), action);
-          names.push(clip.name);
-        }
-        console.log('[JanaAvatar] Animations:', names);
-        avatar.idleName = avatar._findClipName ? avatar._findClipName(['idle', 'breathing', 'stand', 'rest', 'default']) : null;
-        avatar.talkName = avatar._findClipName ? avatar._findClipName(['talk', 'speaking', 'speak', 'explain', 'chat', 'gesture']) : null;
-        avatar.returnToIdle();
-        frameModelToCamera(avatar.model);
-        findBones(avatar.model);
-        callDot.classList.remove('err');
-        status3d.textContent = 'جني جاهزة';
-      } catch (err) {
-        const reason = err && err.message ? err.message : 'فشل تحميل /jana.glb';
-        callStage.classList.add('fallback-active');
-        callDot.classList.add('err');
-        status3d.textContent = `تعذر تحميل المجسم: ${reason}`;
-      }
-    }
-    loadJanaModelOnce();
-    retryModelBtn.addEventListener('click', loadJanaModelOnce);
-
-    const ALLOWED_SIGNS = ['أهلاً', 'تمام', 'شكراً', 'أيوه', 'لأ', 'سلام', 'مساعدة'];
-    function detectSupportedSign(text) {
-      const t = String(text || '');
-      for (const word of ALLOWED_SIGNS) {
-        if (t.includes(word)) return word;
-      }
-      if (t.includes('أهلا') || t.includes('اهلا') || t.includes('اهلاً')) return 'أهلاً';
-      if (t.includes('شكرا')) return 'شكراً';
-      if (t.includes('أيوه') || t.includes('ايوه') || t.includes('نعم')) return 'أيوه';
-      if (t.includes('لا')) return 'لأ';
-      return null;
-    }
-
-    function applyProgrammedSignPose(signKey, t) {
-      const s = Math.sin(t * 5.0);
-      const c = Math.cos(t * 5.0);
-      if (chestBone) chestBone.rotation.x = Math.sin(t * 1.6) * 0.025;
-      if (headBone) headBone.rotation.y = Math.sin(t * 0.9) * 0.05;
-
-      if (!signKey) {
-        if (leftArmBone) { leftArmBone.rotation.x *= 0.9; leftArmBone.rotation.z *= 0.9; }
-        if (rightArmBone) { rightArmBone.rotation.x *= 0.9; rightArmBone.rotation.z *= 0.9; }
-        return;
-      }
-      if (signKey === 'أهلاً' || signKey === 'سلام') {
-        if (rightArmBone) { rightArmBone.rotation.x = -0.9; rightArmBone.rotation.z = -0.55 + s * 0.25; }
-        if (headBone) headBone.rotation.y = s * 0.12;
-      } else if (signKey === 'تمام' || signKey === 'أيوه') {
-        if (headBone) headBone.rotation.x = Math.abs(s) * 0.18;
-        if (rightArmBone) { rightArmBone.rotation.x = -0.45 + s * 0.08; }
-      } else if (signKey === 'لأ') {
-        if (headBone) headBone.rotation.y = s * 0.24;
-        if (leftArmBone) { leftArmBone.rotation.z = 0.35 + c * 0.12; }
-      } else if (signKey === 'شكراً') {
-        if (rightArmBone) { rightArmBone.rotation.x = -0.75 + s * 0.1; rightArmBone.rotation.z = -0.2; }
-        if (headBone) headBone.rotation.x = 0.12;
-      } else if (signKey === 'مساعدة') {
-        if (leftArmBone) { leftArmBone.rotation.x = -0.65 + s * 0.12; leftArmBone.rotation.z = 0.25; }
-        if (rightArmBone) { rightArmBone.rotation.x = -0.65 + s * 0.12; rightArmBone.rotation.z = -0.25; }
+const memEmojis = ['🍎','🍌','🍇','🍓'];
+let memFirst = null, memLock = false, memDone = 0;
+function buildMemory() {
+  memFirst = null; memDone = 0; $('memoryBoard').innerHTML = '';
+  $('memoryStatus').textContent = 'افتح كارتين زي بعض.';
+  [...memEmojis, ...memEmojis].sort(() => Math.random()-0.5).forEach(emoji => {
+    const b = document.createElement('button'); b.className='chip'; b.textContent='❓'; b.dataset.emoji=emoji;
+    b.style.fontSize='1.6rem'; b.style.padding='1rem';
+    b.onclick = () => {
+      if (memLock || b.disabled || b === memFirst) return;
+      b.textContent = emoji;
+      if (!memFirst) { memFirst = b; return; }
+      if (memFirst.dataset.emoji === emoji) {
+        memFirst.disabled = true; b.disabled = true; memFirst = null; memDone++;
+        $('memoryStatus').textContent = 'برافو! لقيت زوج صح.';
+        if (memDone === memEmojis.length) { $('memoryStatus').textContent = 'خلصت اللعبة كلها! ⭐'; saveScore(2,20); }
       } else {
-        if (headBone) headBone.rotation.y = s * 0.08;
+        memLock = true; const first = memFirst; memFirst = null;
+        setTimeout(() => { first.textContent='❓'; b.textContent='❓'; memLock=false; }, 800);
       }
-    }
+    };
+    $('memoryBoard').appendChild(b);
+  });
+}
+buildMemory();
 
-    const clock = new THREE.Clock();
-    let elapsed = 0;
-    (function loop3d() {
-      requestAnimationFrame(loop3d);
-      const delta = clock.getDelta();
-      elapsed += delta;
-      avatar.update(delta);
-      if (activeSignKey && performance.now() > signUntil) {
-        activeSignKey = null;
-        avatar.returnToIdle();
-        if (!callStage.classList.contains('fallback-active') && !isSending) status3d.textContent = 'جني جاهزة';
-      }
-      applyProgrammedSignPose(activeSignKey, elapsed);
-      renderer.render(scene, camera);
-    })();
+const lectures = [
+  {cat:'حروف', title:'الحروف العربية بالصوت', desc:'نتعرف على الحروف وننطقها واحدة واحدة.', text:'الحروف العربية تبدأ بالألف ثم الباء ثم التاء. اسمع كل حرف وكرره براحتك.'},
+  {cat:'أرقام', title:'الأرقام من واحد لعشرة', desc:'عدّ معانا خطوة بخطوة.', text:'واحد، اثنان، ثلاثة، أربعة، خمسة، ستة، سبعة، ثمانية، تسعة، عشرة.'},
+  {cat:'إشارة', title:'تحيات لغة الإشارة', desc:'أهلاً وشكراً وسلام بالإشارة.', text:'أهلاً يعني ترفع إيدك المفتوحة وتحركها بلطف. وشكراً يعني تقرب إيدك من دقنك وتحركها لقدام.'},
+  {cat:'حياة يومية', title:'كلمات بنستخدمها كل يوم', desc:'ماء وأكل ومدرسة ومساعدة.', text:'ماء، أكل، مدرسة، كتاب، مساعدة. دي كلمات مهمة بنستخدمها كل يوم.'},
+  {cat:'حساب', title:'الجمع البسيط', desc:'نجمع أرقام صغيرة بأمثلة سهلة.', text:'اتنين زائد تلاتة يساوي خمسة. وتلاتة زائد أربعة يساوي سبعة.'},
+  {cat:'ألوان', title:'الألوان حوالينا', desc:'أحمر وأزرق وأخضر وأصفر.', text:'الأحمر زي التفاحة، والأزرق زي السما، والأخضر زي الشجر، والأصفر زي الشمس.'}
+];
+let completed = JSON.parse(localStorage.getItem('negdarLectures') || '[]');
+function updateLectureSummary() {
+  $('completedLecturesSummary').textContent = 'أنهيت ' + completed.length + ' من ' + lectures.length + ' محاضرات';
+}
+['الكل', ...new Set(lectures.map(l => l.cat))].forEach(cat => {
+  const b = document.createElement('button'); b.className='chip'; b.textContent=cat;
+  b.onclick = () => renderLectures(cat);
+  $('lectureCats').appendChild(b);
+});
+function renderLectures(cat = 'الكل') {
+  $('lecturesGrid').innerHTML = '';
+  lectures.filter(l => cat==='الكل' || l.cat===cat).forEach(l => {
+    const d = document.createElement('div'); d.className='card';
+    d.innerHTML = '<span class="pose-pill">' + l.cat + '</span><h3>' + l.title + '</h3><p>' + l.desc + '</p>';
+    const row = document.createElement('div'); row.className='chip-row';
+    const listen = document.createElement('button'); listen.className='btn btn-blue btn-sm'; listen.textContent='🔊 اسمع المحاضرة';
+    listen.onclick = () => speak(l.text);
+    const done = document.createElement('button'); done.className='btn btn-outline btn-sm';
+    done.textContent = completed.includes(l.title) ? '✅ خلصتها' : 'علّم كمنجزة';
+    done.onclick = () => {
+      if (!completed.includes(l.title)) { completed.push(l.title); localStorage.setItem('negdarLectures', JSON.stringify(completed)); saveScore(1,10); }
+      done.textContent = '✅ خلصتها'; updateLectureSummary();
+    };
+    row.append(listen, done); d.appendChild(row); $('lecturesGrid').appendChild(d);
+  });
+}
+renderLectures(); updateLectureSummary();
 
-    function speakArabic(text, onDone) {
-      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-        if (onDone) setTimeout(onDone, Math.min(Math.max(text.length * 65, 1800), 6000));
-        return;
-      }
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ar-EG';
-      const voices = speechSynthesis.getVoices() || [];
-      const ar = voices.filter(v => /^ar(-|_|$)/i.test(v.lang));
-      const female = ar.find(v => /(female|woman|girl|salma|zeina|naima|hoda|laila|mariam|fatima|tala|عربية)/i.test(v.name)) || ar[0];
-      if (female) u.voice = female;
-      u.rate = parseFloat(document.getElementById('voiceRate')?.value || '0.98');
-      u.pitch = 1.12;
-      u.onend = () => { if (onDone) onDone(); };
-      u.onerror = () => { if (onDone) onDone(); };
-      speechSynthesis.speak(u);
-    }
+const quizData = [
+  {q:'كم يساوي ٢ + ٣ ؟', options:['٤','٥','٦'], answer:'٥'},
+  {q:'إيه لون السما؟', options:['أزرق','أحمر','أخضر'], answer:'أزرق'},
+  {q:'إشارة أهلاً بنعملها إزاي؟', options:['نقفل إيدنا','نرفع إيدنا المفتوحة ونحركها','نشاور على الأرض'], answer:'نرفع إيدنا المفتوحة ونحركها'},
+  {q:'كم يساوي ٤ + ٤ ؟', options:['٦','٧','٨'], answer:'٨'},
+  {q:'أول حرف في الحروف العربية إيه؟', options:['باء','ألف','تاء'], answer:'ألف'}
+];
+let quizIndex = 0;
+function renderQuiz() {
+  const item = quizData[quizIndex % quizData.length];
+  $('quizQuestion').textContent = item.q;
+  $('quizOptions').innerHTML = '';
+  $('quizFeedback').style.display = 'none';
+  item.options.forEach(opt => {
+    const b = document.createElement('button'); b.className='chip'; b.textContent=opt;
+    b.onclick = () => {
+      const ok = opt === item.answer;
+      $('quizFeedback').style.display='block';
+      $('quizFeedback').textContent = ok ? 'برافو! إجابة صحيحة ⭐' : 'مش دي، جرّب اختيار تاني.';
+      speak($('quizFeedback').textContent);
+      if (ok) saveScore(1,10);
+    };
+    $('quizOptions').appendChild(b);
+  });
+}
+$('nextQuizBtn').onclick = () => { quizIndex++; renderQuiz(); };
+renderQuiz();
 
-    async function handleIncomingUserMessage(message) {
-      const clean = String(message || '').trim();
-      if (!clean || isSending) return;
-      isSending = true;
-      userSubtitleText.textContent = clean;
-      janaSubtitleText.textContent = 'جني بتفكر...';
-      janaOutput.textContent = 'جني بتفكر...';
-      status3d.textContent = 'جني بتفكر...';
-      avatar.playAnimation('Thinking');
-
-      try {
-        const res = await fetch('/api/jana/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: clean })
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const reply = typeof data?.reply === 'string' && data.reply.trim() ? data.reply.trim() : 'وصلت رسالتك.';
-
-        janaSubtitleText.textContent = reply;
-        janaOutput.textContent = reply;
-        const matchedSign = detectSupportedSign(reply);
-        activeSignKey = matchedSign || 'GENERAL';
-        signUntil = performance.now() + Math.min(Math.max(reply.length * 75, 2400), 7500);
-        avatar.playSignForText(reply);
-        status3d.textContent = 'جني ترد...';
-
-        speakArabic(reply, () => {
-          activeSignKey = null;
-          avatar.returnToIdle();
-          if (!callStage.classList.contains('fallback-active')) status3d.textContent = 'جني جاهزة';
-        });
-      } catch (_) {
-        const errMsg = 'معلش، حصلت مشكلة في الاتصال بجني دلوقتي.';
-        janaSubtitleText.textContent = errMsg;
-        janaOutput.textContent = errMsg;
-        activeSignKey = null;
-        avatar.returnToIdle();
-        if (!callStage.classList.contains('fallback-active')) status3d.textContent = 'جني جاهزة';
-      } finally {
-        isSending = false;
-      }
-    }
-
-    window.addEventListener('jana:sign-detected', e => {
-      const msg = e.detail?.message;
-      if (msg) handleIncomingUserMessage(msg);
-    });
-    window.addEventListener('jana:speak-sign', e => {
-      const text = e.detail?.text;
-      if (text) handleIncomingUserMessage(text);
-    });
-    window.addEventListener('jana:stop', () => {
-      activeSignKey = null;
-      avatar.returnToIdle();
-      if (!callStage.classList.contains('fallback-active')) status3d.textContent = 'جني جاهزة';
-    });
-
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRec) {
-      const rec = new SpeechRec();
-      rec.lang = 'ar-EG';
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      let listening = false;
-
-      rec.onstart = () => { listening = true; micBtn.classList.add('mic-active'); status3d.textContent = 'باسمعك...'; };
-      rec.onresult = ev => {
-        const transcript = ev.results?.[0]?.[0]?.transcript || '';
-        if (transcript) handleIncomingUserMessage(transcript);
-      };
-      rec.onerror = () => { status3d.textContent = 'لم أتمكن من السماع'; };
-      rec.onend = () => { listening = false; micBtn.classList.remove('mic-active'); if (!isSending && !activeSignKey && !callStage.classList.contains('fallback-active')) status3d.textContent = 'جني جاهزة'; };
-
-      micBtn.addEventListener('click', () => {
-        if (isSending) return;
-        if (listening) rec.stop();
-        else rec.start();
-      });
-    } else {
-      micBtn.disabled = true;
-      micBtn.title = 'المتصفح لا يدعم الإدخال الصوتي';
-    }
-  </script>
+$('printGuideBtn').onclick = () => window.print();
+$('openAuthBtn').onclick = () => $('authDialog').showModal();
+$('closeAuthBtn').onclick = () => $('authDialog').close();
+$('saveAuthBtn').onclick = () => {
+  const name = $('authName').value.trim();
+  if (!name) { $('authMsg').textContent = 'اكتب اسمك الأول.'; return; }
+  localStorage.setItem('negdarUser', name);
+  $('authMsg').textContent = 'أهلاً بيك يا ' + name + ' 👋';
+  $('openAuthBtn').textContent = 'أهلاً ' + name;
+  speak('أهلاً بيك يا ' + name);
+};
+const savedUser = localStorage.getItem('negdarUser');
+if (savedUser) $('openAuthBtn').textContent = 'أهلاً ' + savedUser;
+</script>
 </body>
 </html>
