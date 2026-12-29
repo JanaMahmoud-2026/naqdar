@@ -146,6 +146,36 @@
     video, canvas.overlay-canvas { width: 100%; height: 270px; object-fit: cover; display: block; }
     canvas.overlay-canvas { position: absolute; top: 0; left: 0; pointer-events: none; }
 
+    .jana-3d-wrap {
+      position: relative; width: 100%; height: 320px; border-radius: 16px; overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, rgba(109,40,217,0.22), rgba(15,23,42,0.92));
+      border: 1px solid var(--border); margin-bottom: 0.75rem;
+    }
+    #jana3dCanvas { width: 100%; height: 100%; display: block; }
+
+    .jana-chat-box {
+      display: flex; flex-direction: column; gap: 0.65rem;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 0.85rem;
+    }
+    .chat-log {
+      max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.55rem; padding: 0.25rem;
+    }
+    .chat-bubble {
+      max-width: 86%; padding: 0.6rem 0.85rem; border-radius: 14px; font-size: 0.93rem; line-height: 1.5; word-break: break-word;
+    }
+    .chat-bubble.user {
+      align-self: flex-start; background: var(--blue); color: #fff; border-bottom-right-radius: 4px;
+    }
+    .chat-bubble.jana {
+      align-self: flex-end; background: var(--surface); color: var(--text); border: 1px solid var(--purple-light); border-bottom-left-radius: 4px;
+    }
+    .chat-bubble.error {
+      align-self: flex-end; background: rgba(220,38,38,0.12); color: #b91c1c; border: 1px solid #ef4444;
+    }
+    .chat-form { display: flex; gap: 0.45rem; align-items: center; }
+    .chat-form input { flex: 1; min-width: 0; }
+    .mic-active { background: #dc2626 !important; color: #fff !important; }
+
     .status-box { background: rgba(37,99,235,0.08); border-right: 4px solid var(--blue); padding: 0.75rem 1rem; border-radius: 10px; }
     .note-box { background: rgba(249,115,22,0.1); border-right: 4px solid var(--orange); padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.9rem; }
     .pose-pill {
@@ -176,10 +206,23 @@
     dialog::backdrop { background: rgba(15, 23, 42, 0.6); }
 
     footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 1.75rem 1rem; margin-top: 2rem; }
-    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; text-align: center; } .hero .chip-row, .floating-tags { justify-content: center; } }
-    @media print { .a11y-bar, header, .btn, dialog, .cam-wrap { display: none !important; } }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero .chip-row, .floating-tags { justify-content: center; }
+      .jana-3d-wrap { height: 250px; }
+      .chat-log { max-height: 220px; }
+    }
+    @media print { .a11y-bar, header, .btn, dialog, .cam-wrap, .jana-3d-wrap { display: none !important; } }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
 
@@ -290,7 +333,7 @@
 
     <section id="jana">
       <h2 class="section-title">🤟 قسم الإعاقة السمعية وتطوير «جني»</h2>
-      <p class="section-sub">مصنّف إشارات مخصص فوق MediaPipe Hands يكتب المعنى وينطقه فقط عند التطابق، ويطلب الإعادة إذا لم تتضح الإشارة.</p>
+      <p class="section-sub">مصنّف إشارات مخصص فوق MediaPipe Hands يكتب المعنى وينطقه فقط عند التطابق، مع شات ومجسم ثلاثي الأبعاد لـ «جني».</p>
       <div class="jana-box">
         <div class="grid-2">
           <div>
@@ -311,12 +354,28 @@
           </div>
 
           <div>
-            <h3>2) من الكلام إلى لغة الإشارة + الصوت الشخصي</h3>
-            <div class="chip-row" style="margin-bottom:0.75rem;">
-              <button type="button" class="btn btn-blue" id="micBtn">🎤 تحدث الآن</button>
-              <button type="button" class="btn btn-primary" id="janaHelpBtn">💬 رد جني</button>
+            <h3>2) محادثة جني بالصوت ولغة الإشارة ثلاثية الأبعاد</h3>
+            <div class="jana-3d-wrap">
+              <canvas id="jana3dCanvas"></canvas>
             </div>
-            <div id="janaOutput" class="status-box" aria-live="polite">أهلاً بيك، أنا جني. موجودة هنا علشان أساعدك، وهنفهم بعض براحتنا.</div>
+            <div class="pose-pill" id="jana3dStatus" style="margin-top:0; margin-bottom:0.65rem;">حالة جني: في انتظار التحميل...</div>
+
+            <div class="jana-chat-box">
+              <div id="janaChatLog" class="chat-log" role="log" aria-live="polite">
+                <div class="chat-bubble jana">أهلاً بيك، أنا جني. موجودة هنا علشان أساعدك، وهنفهم بعض براحتنا.</div>
+              </div>
+              <form id="janaChatForm" class="chat-form">
+                <button type="button" class="btn btn-outline btn-sm" id="micBtn" title="تحدث بالعربية" aria-label="تحدث بالعربية">🎤</button>
+                <input type="text" id="janaChatInput" placeholder="اكتب رسالتك لجني..." autocomplete="off" />
+                <button type="submit" class="btn btn-primary btn-sm" id="janaSendBtn">إرسال</button>
+              </form>
+            </div>
+
+            <div class="chip-row" style="margin-top:0.65rem;">
+              <button type="button" class="btn btn-blue btn-sm" id="janaHelpBtn">💬 رد جني</button>
+              <button type="button" class="btn btn-outline btn-sm" id="janaStopSpeakBtn">⏹ إيقاف صوت جني</button>
+            </div>
+            <div id="janaOutput" class="status-box" aria-live="polite" style="margin-top:0.65rem;">أهلاً بيك، أنا جني. موجودة هنا علشان أساعدك، وهنفهم بعض براحتنا.</div>
 
             <h3 style="margin-top:1.1rem;">صوتك الشخصي (معاينة محلية + موافقة)</h3>
             <label style="display:flex; gap:0.5rem; align-items:center; font-size:0.9rem; margin-bottom:0.5rem;">
@@ -342,527 +401,4 @@
       </div>
     </section>
 
-    <section id="learning">
-      <h2 class="section-title">🧩 قسم صعوبات التعلم</h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>الحساب البسيط</h3>
-          <p id="mathQuestion" style="font-size:1.25rem; font-weight:800;">كم يساوي 3 + 2 ؟</p>
-          <input type="number" id="mathAnswer" placeholder="اكتب الإجابة هنا" />
-          <div class="chip-row">
-            <button type="button" class="btn btn-primary btn-sm" id="checkMathBtn">تحقق</button>
-            <button type="button" class="btn btn-outline btn-sm" id="newMathBtn">سؤال جديد</button>
-          </div>
-          <div id="mathFeedback" class="status-box" style="display:none;"></div>
-        </div>
-        <div class="card">
-          <h3>الألوان والأشكال بالصوت</h3>
-          <div class="chip-row" id="colorsShapesRow"></div>
-        </div>
-        <div class="card">
-          <h3>لعبة الذاكرة والمطابقة</h3>
-          <div class="grid-2" id="memoryBoard" style="gap:0.5rem;"></div>
-          <div id="memoryStatus" style="font-size:0.9rem; font-weight:700;"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="lectures">
-      <h2 class="section-title">📚 مكتبة المحاضرات التعليمية الموسّعة</h2>
-      <div class="chip-row" style="margin-bottom:1rem;" id="lectureCats"></div>
-      <div class="grid-2" id="lecturesGrid"></div>
-      <div id="sectionQuizzesWrap"></div>
-    </section>
-
-    <section id="quiz">
-      <h2 class="section-title">🎯 الاختبار التفاعلي العام وكسب النجوم</h2>
-      <div class="card" id="quizBox">
-        <h3 id="quizQuestion">جاري تحميل السؤال...</h3>
-        <div class="chip-row" id="quizOptions"></div>
-        <div id="quizFeedback" class="status-box" style="display:none;"></div>
-        <button type="button" class="btn btn-purple" style="align-self:flex-start;" id="nextQuizBtn">السؤال التالي</button>
-      </div>
-    </section>
-
-    <section id="parents">
-      <h2 class="section-title">👨‍👩‍👧‍👦 للأهل والمعلمين</h2>
-      <div class="card">
-        <ul style="padding-right:1.25rem; display:grid; gap:0.4rem;">
-          <li>قسّم المهام إلى خطوات قصيرة وواضحة مع وقت راحة منتظم.</li>
-          <li>اربط المكافآت بإتمام المحاولة أو الإنجاز الفعلي.</li>
-          <li>استشر مختصاً تربوياً أو لغوياً عند الحاجة.</li>
-        </ul>
-        <div class="chip-row">
-          <button type="button" class="btn btn-outline" id="printGuideBtn">🖨 طباعة الإرشادات</button>
-          <span id="completedLecturesSummary" style="font-weight:700; color:var(--purple);"></span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p><strong>لأن كل شخص يستحق أن يُقدَّر... ويقدر</strong> — نقدر الذكي – Negdar Smart</p>
-    <p style="font-size:0.85rem; margin-top:0.35rem;">التقدم محفوظ محلياً في المتصفح (LocalStorage).</p>
-  </footer>
-
-  <dialog id="authDialog">
-    <h3 style="color:var(--purple); margin-bottom:0.5rem;">تسجيل الدخول / ملف محلي</h3>
-    <form id="authForm" style="display:grid; gap:0.7rem;">
-      <input type="text" id="userNameInput" placeholder="الاسم" required />
-      <select id="userTrackInput">
-        <option value="عام">المسار العام</option>
-        <option value="أنا لا أرى">أنا لا أرى</option>
-        <option value="أنا لا أسمع">أنا لا أسمع</option>
-        <option value="أنا أتعلم بطريقة مختلفة">أنا أتعلم بطريقة مختلفة</option>
-      </select>
-      <div class="chip-row">
-        <button type="submit" class="btn btn-purple">حفظ الدخول</button>
-        <button type="button" class="btn btn-outline" id="logoutBtn">تسجيل الخروج</button>
-        <button type="button" class="btn btn-outline" id="closeAuthBtn">إغلاق</button>
-      </div>
-    </form>
-  </dialog>
-
-  <script>
-    /* ========= الحالة وحفظ LocalStorage ========= */
-    const STORAGE_KEY = "nagdar_smart_state_v4";
-    const defaultState = { user: null, points: 0, stars: 0, completedLectures: [], answeredQuizzes: [], mathSolvedIds: [] };
-    let state = { ...defaultState, ...(JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {}) };
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderHeader();
-      renderLecturesSummary();
-    }
-    function renderHeader() {
-      document.getElementById("pointsCount").textContent = state.points;
-      document.getElementById("starsCount").textContent = state.stars;
-      document.getElementById("openAuthBtn").textContent = state.user ? `👤 ${state.user.name}` : "سجّل دخولك";
-    }
-    function awardOnce(bucketKey, id, pts, stars) {
-      if (state[bucketKey].includes(id)) return false;
-      state[bucketKey].push(id);
-      state.points += pts;
-      state.stars += stars;
-      saveState();
-      return true;
-    }
-
-    /* ========= الصوت ========= */
-    function speakText(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(String(text || ""));
-      utter.lang = "ar-EG";
-      utter.rate = parseFloat(document.getElementById("voiceRate")?.value || "0.9");
-      utter.pitch = 1.05;
-      const arVoice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("ar"));
-      if (arVoice) utter.voice = arVoice;
-      window.speechSynthesis.speak(utter);
-    }
-    function stopSpeech() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
-    function janaSay(msg) { document.getElementById("janaOutput").textContent = msg; speakText(msg); }
-
-    /* ========= سهولة الوصول ========= */
-    let fontScale = 1;
-    document.getElementById("fontUpBtn").onclick = () => { fontScale = Math.min(1.4, +(fontScale + 0.1).toFixed(2)); document.documentElement.style.setProperty("--font-scale", fontScale); };
-    document.getElementById("fontDownBtn").onclick = () => { fontScale = Math.max(0.85, +(fontScale - 0.1).toFixed(2)); document.documentElement.style.setProperty("--font-scale", fontScale); };
-    document.getElementById("contrastBtn").onclick = () => document.body.classList.toggle("high-contrast");
-    document.getElementById("greetAudioBtn").onclick = () => speakText("أهلاً بيك في منصة نقدر الذكي.");
-    document.getElementById("stopAudioBtn").onclick = stopSpeech;
-    document.getElementById("heroVoiceBtn").onclick = () => janaSay("أهلاً بيك، أنا جني. موجودة هنا علشان أساعدك، وهنفهم بعض براحتنا.");
-
-    /* ========= تسجيل الدخول المحلي ========= */
-    const authDialog = document.getElementById("authDialog");
-    document.getElementById("openAuthBtn").onclick = () => {
-      if (state.user) { document.getElementById("userNameInput").value = state.user.name; document.getElementById("userTrackInput").value = state.user.track; }
-      authDialog.showModal();
-    };
-    document.getElementById("closeAuthBtn").onclick = () => authDialog.close();
-    document.getElementById("authForm").onsubmit = (e) => {
-      e.preventDefault();
-      state.user = { name: document.getElementById("userNameInput").value.trim() || "مستخدم", track: document.getElementById("userTrackInput").value };
-      saveState(); authDialog.close(); janaSay(`أهلاً بيك يا ${state.user.name}.`);
-    };
-    document.getElementById("logoutBtn").onclick = () => { state.user = null; saveState(); authDialog.close(); };
-
-    /* ========= حركة جني ========= */
-    const heroImg = document.getElementById("heroJanaImg");
-    document.getElementById("replaySignBtn").onclick = () => { heroImg.classList.remove("signing"); void heroImg.offsetWidth; heroImg.classList.add("signing"); };
-    let slowMode = false;
-    document.getElementById("slowSignBtn").onclick = (e) => {
-      slowMode = !slowMode;
-      heroImg.style.animationDuration = slowMode ? "2.6s" : "1.2s";
-      e.currentTarget.textContent = slowMode ? "⚡ سرعة عادية" : "🐢 إبطاء الحركة";
-    };
-
-    /* ========= الحروف والأرقام ========= */
-    const audioLettersEl = document.getElementById("audioLetters");
-    ["أ","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","1","2","3","4","5","6","7","8","9"].forEach(ch => {
-      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = ch; b.onclick = () => speakText(ch);
-      audioLettersEl.appendChild(b);
-    });
-    document.getElementById("voiceRate").oninput = (e) => { document.getElementById("rateLabel").textContent = e.target.value; };
-    document.getElementById("speakTtsBtn").onclick = () => speakText(document.getElementById("ttsInput").value || "اكتب نصاً أولاً.");
-    document.getElementById("stopTtsBtn").onclick = stopSpeech;
-
-    /* ========= أولاً: مصنّف إشارات مخصص فوق MediaPipe Hands ========= */
-    const videoEl = document.getElementById("cameraFeed");
-    const canvasEl = document.getElementById("handCanvas");
-    const ctx = canvasEl.getContext("2d");
-    const poseStatusEl = document.getElementById("handPoseStatus");
-    let camStream = null, rafId = null, handsInstance = null, isCameraRunning = false;
-    let candidatePose = null, stableFrames = 0, lastSpokenPose = null, lastSpokenAt = 0;
-
-    const SIGN_CLASSIFIER_MAP = {
-      OPEN_PALM: { label: "أهلاً / توقف بلطف", speech: "أهلاً بيك، فهمت إنك بتسلم أو بتطلب تهدئة." },
-      CLOSED_FIST: { label: "مفيش / لا", speech: "تمام، فهمت إن الإجابة لا." },
-      INDEX_ONE: { label: "واحد / مساعدة", speech: "فهمتك، محتاج مساعدة أو بتشير لرقم واحد." },
-      VICTORY_TWO: { label: "اثنان / سلام", speech: "تمام، إشارة واضحة لرقم اثنين أو سلام." },
-      THUMB_UP: { label: "موافق / تمام", speech: "ممتاز، فهمت إنك موافق." }
-    };
-
-    function classifyEgyptianSignPose(lm) {
-      const ext = (tip, pip) => lm[tip].y < lm[pip].y - 0.035;
-      const thumbUp = lm[4].y < lm[3].y - 0.04 && lm[4].y < lm[6].y - 0.03;
-      const indexExt = ext(8, 6);
-      const middleExt = ext(12, 10);
-      const ringExt = ext(16, 14);
-      const pinkyExt = ext(20, 18);
-      const fourFingers = [indexExt, middleExt, ringExt, pinkyExt].filter(Boolean).length;
-
-      if (fourFingers === 4) return "OPEN_PALM";
-      if (fourFingers === 0 && !thumbUp) return "CLOSED_FIST";
-      if (indexExt && !middleExt && !ringExt && !pinkyExt && !thumbUp) return "INDEX_ONE";
-      if (indexExt && middleExt && !ringExt && !pinkyExt) return "VICTORY_TWO";
-      if (thumbUp && fourFingers === 0) return "THUMB_UP";
-      return null;
-    }
-
-    function drawLandmarks(landmarks) {
-      canvasEl.width = videoEl.videoWidth || 640;
-      canvasEl.height = videoEl.videoHeight || 480;
-      ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
-      ctx.fillStyle = "#38bdf8";
-      for (const pt of landmarks) {
-        ctx.beginPath();
-        ctx.arc(pt.x * canvasEl.width, pt.y * canvasEl.height, 4.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function handleClassifiedSign(poseKey) {
-      const now = Date.now();
-      if (!poseKey) {
-        candidatePose = null;
-        stableFrames = 0;
-        poseStatusEl.textContent = "حالة المصنّف: الإشارة غير واضحة — أعد الإشارة";
-        return;
-      }
-      if (poseKey === candidatePose) {
-        stableFrames += 1;
-      } else {
-        candidatePose = poseKey;
-        stableFrames = 1;
-      }
-      const signInfo = SIGN_CLASSIFIER_MAP[poseKey];
-      poseStatusEl.textContent = `حالة المصنّف: ${signInfo.label} (${Math.min(stableFrames, 6)}/6)`;
-
-      if (stableFrames >= 6 && (lastSpokenPose !== poseKey || now - lastSpokenAt > 4500)) {
-        lastSpokenPose = poseKey;
-        lastSpokenAt = now;
-        heroImg.classList.remove("signing"); void heroImg.offsetWidth; heroImg.classList.add("signing");
-        janaSay(`${signInfo.label}: ${signInfo.speech}`);
-      }
-    }
-
-    async function initHandsIfNeeded() {
-      if (handsInstance || typeof window.Hands === "undefined") return;
-      handsInstance = new window.Hands({ locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}` });
-      handsInstance.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.7, minTrackingConfidence: 0.65 });
-      handsInstance.onResults((results) => {
-        if (!isCameraRunning) return;
-        const lms = results.multiHandLandmarks && results.multiHandLandmarks[0];
-        if (lms) {
-          drawLandmarks(lms);
-          handleClassifiedSign(classifyEgyptianSignPose(lms));
-        } else {
-          ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
-          candidatePose = null; stableFrames = 0;
-          poseStatusEl.textContent = "حالة المصنّف: لم يتم رصد يد — أعد الإشارة أمام الكاميرا";
-        }
-      });
-    }
-
-    async function processFrameLoop() {
-      if (!isCameraRunning) return;
-      if (videoEl.readyState >= 2 && handsInstance) {
-        try { await handsInstance.send({ image: videoEl }); } catch {}
-      }
-      rafId = requestAnimationFrame(processFrameLoop);
-    }
-
-    async function stopCamera() {
-      isCameraRunning = false;
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = null;
-      candidatePose = null; stableFrames = 0; lastSpokenPose = null;
-      if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
-      videoEl.srcObject = null;
-      ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
-      poseStatusEl.textContent = "حالة المصنّف: الكاميرا متوقفة";
-    }
-
-    document.getElementById("startCamBtn").onclick = async () => {
-      try {
-        await stopCamera();
-        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
-        videoEl.srcObject = camStream;
-        isCameraRunning = true;
-        await initHandsIfNeeded();
-        if (handsInstance) {
-          poseStatusEl.textContent = "حالة المصنّف: جاري التحليل...";
-          rafId = requestAnimationFrame(processFrameLoop);
-        } else {
-          poseStatusEl.textContent = "حالة المصنّف: تعذر تحميل MediaPipe";
-        }
-        janaSay("تم تشغيل الكاميرا والمصنّف محلياً. أرني إشارة واضحة من القائمة المدعومة.");
-      } catch {
-        janaSay("تعذر تشغيل الكاميرا. تأكد من السماح بالوصول لها.");
-      }
-    };
-    document.getElementById("stopCamBtn").onclick = async () => { await stopCamera(); janaSay("تم إغلاق الكاميرا بأمان."); };
-    document.getElementById("repeatSignPromptBtn").onclick = () => {
-      lastSpokenPose = null; candidatePose = null; stableFrames = 0;
-      janaSay("مفيش مشكلة، من فضلك أعد الإشارة بوضوح أمام الكاميرا.");
-    };
-    window.addEventListener("beforeunload", stopCamera);
-
-    /* ========= الميكروفون والصوت الشخصي ========= */
-    document.getElementById("micBtn").onclick = () => {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { janaSay("المتصفح لا يدعم التعرف على الصوت. استخدم البحث في القاموس."); return; }
-      const rec = new SR(); rec.lang = "ar-EG"; rec.start();
-      janaSay("أنا بسمعك دلوقتي...");
-      rec.onresult = (ev) => {
-        const text = ev.results[0][0].transcript;
-        document.getElementById("signSearch").value = text;
-        renderDictionary();
-        janaSay(`سمعتك بتقول: "${text}".`);
-      };
-      rec.onerror = () => janaSay("مفيش مشكلة، جرب تاني.");
-    };
-    document.getElementById("janaHelpBtn").onclick = () => janaSay("فهمتك، خلينا نشوف إزاي أقدر أساعدك.");
-
-    let voiceUrl = null;
-    document.getElementById("customVoiceFile").onchange = (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (!document.getElementById("voiceConsentCheck").checked) { janaSay("فعّل مربع الموافقة المحلية أولاً."); e.target.value = ""; return; }
-      if (voiceUrl) URL.revokeObjectURL(voiceUrl);
-      voiceUrl = URL.createObjectURL(file);
-      const player = document.getElementById("customVoicePlayer");
-      player.src = voiceUrl; player.style.display = "block";
-      document.getElementById("clearVoiceBtn").style.display = "inline-flex";
-    };
-    document.getElementById("clearVoiceBtn").onclick = () => {
-      if (voiceUrl) URL.revokeObjectURL(voiceUrl); voiceUrl = null;
-      const player = document.getElementById("customVoicePlayer");
-      player.removeAttribute("src"); player.style.display = "none";
-      document.getElementById("customVoiceFile").value = "";
-      document.getElementById("clearVoiceBtn").style.display = "none";
-    };
-
-    /* ========= قاموس لغة الإشارة الموسّع ========= */
-    const signDict = [
-      { word: "أهلاً", cat: "التحيات", cue: "تحريك الكف للخارج بابتسامة.", desc: "تحية ودودة." },
-      { word: "شكراً", cat: "التحيات", cue: "لمس الذقن ثم التقدم للأمام.", desc: "تعبير عن الامتنان." },
-      { word: "ماء", cat: "الطعام والشراب", cue: "إشارة الكوب قرب الفم.", desc: "طلب أو الإشارة للماء." },
-      { word: "مساعدة", cat: "طلب المساعدة", cue: "راحة يد ترفع قبضة اليد الأخرى.", desc: "طلب الدعم بلطف." },
-      { word: "أمي", cat: "الأسرة", cue: "لمس جانب الخد بلطف.", desc: "الإشارة إلى الأم." },
-      { word: "أبي", cat: "الأسرة", cue: "إشارة قرب الجبهة أو الذقن.", desc: "الإشارة إلى الأب." },
-      { word: "مدرسة", cat: "الأماكن", cue: "ضم الكفين ثم فتحهما ككتاب.", desc: "مكان التعلم." },
-      { word: "منزل", cat: "الأماكن", cue: "تشكيل سقف بيت بكلتا اليدين.", desc: "مكان السكن." },
-      { word: "فرحان", cat: "المشاعر", cue: "حركة خفيفة للأعلى أمام الصدر.", desc: "الشعور بالسعادة." },
-      { word: "ألم", cat: "الصحة", cue: "توجيه اليد نحو موضع الألم.", desc: "إبلاغ المختص أو الأهل." },
-      { word: "واحد", cat: "الأرقام", cue: "رفع إصبع السبابة.", desc: "الرقم 1." },
-      { word: "محتاج راحة", cat: "الجمل اليومية", cue: "إشارة التوقف الهادئ مع خفض الكتفين.", desc: "طلب فترة راحة." }
-    ];
-    const catSelect = document.getElementById("signCategoryFilter");
-    [...new Set(signDict.map(s => s.cat))].forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; catSelect.appendChild(o); });
-    function renderDictionary() {
-      const q = (document.getElementById("signSearch").value || "").trim();
-      const cat = catSelect.value;
-      const grid = document.getElementById("signDictGrid");
-      grid.innerHTML = "";
-      const list = signDict.filter(i => (cat === "الكل" || i.cat === cat) && (!q || i.word.includes(q) || i.cat.includes(q)));
-      if (!list.length) { grid.innerHTML = "<p>لا توجد إشارة مطابقة.</p>"; return; }
-      list.forEach(item => {
-        const card = document.createElement("div"); card.className = "card";
-        card.innerHTML = `<strong>${item.word}</strong><small style="color:var(--purple);font-weight:700;">${item.cat}</small><p>${item.desc}</p><small style="color:var(--muted);">الأداء: ${item.cue}</small>`;
-        const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-outline btn-sm"; btn.textContent = "🔊 استمع للشرح";
-        btn.onclick = () => speakText(`${item.word}: ${item.desc} ${item.cue}`);
-        card.appendChild(btn); grid.appendChild(card);
-      });
-    }
-    document.getElementById("signSearch").oninput = renderDictionary;
-    catSelect.onchange = renderDictionary;
-    renderDictionary();
-
-    /* ========= صعوبات التعلم ========= */
-    let a = 3, b = 2;
-    document.getElementById("newMathBtn").onclick = () => {
-      a = Math.floor(Math.random() * 9) + 1; b = Math.floor(Math.random() * 9) + 1;
-      document.getElementById("mathQuestion").textContent = `كم يساوي ${a} + ${b} ؟`;
-      document.getElementById("mathAnswer").value = ""; document.getElementById("mathFeedback").style.display = "none";
-    };
-    document.getElementById("checkMathBtn").onclick = () => {
-      const val = parseInt(document.getElementById("mathAnswer").value, 10);
-      const fb = document.getElementById("mathFeedback"); fb.style.display = "block";
-      if (val === a + b) {
-        const first = awardOnce("mathSolvedIds", `${a}+${b}`, 10, 1);
-        fb.textContent = first ? "ممتاز! +10 نقاط و1 نجمة." : "إجابة صحيحة!";
-        speakText("ممتاز!");
-      } else { fb.textContent = `الناتج الصحيح هو ${a + b}.`; speakText("مفيش مشكلة، جرب تاني."); }
-    };
-
-    const csRow = document.getElementById("colorsShapesRow");
-    [["🟣 بنفسجي","اللون البنفسجي"],["🔵 أزرق","اللون الأزرق"],["🟠 برتقالي","اللون البرتقالي"],["⭕ دائرة","شكل الدائرة"],["⬜ مربع","شكل المربع"],["🔺 مثلث","شكل المثلث"]].forEach(([lbl, sp]) => {
-      const btn = document.createElement("button"); btn.type = "button"; btn.className = "chip"; btn.textContent = lbl; btn.onclick = () => speakText(sp);
-      csRow.appendChild(btn);
-    });
-
-    const memCards = ["⭐","⭐","🧩","🧩"]; let openMem = [], matchedMem = 0;
-    const memBoard = document.getElementById("memoryBoard");
-    memCards.forEach((sym, idx) => {
-      const btn = document.createElement("button"); btn.type = "button"; btn.className = "chip"; btn.style.height = "64px"; btn.textContent = "؟";
-      btn.onclick = () => {
-        if (openMem.length === 2 || btn.dataset.done) return;
-        btn.textContent = sym; openMem.push({ btn, sym, idx });
-        if (openMem.length === 2) {
-          const [f, s] = openMem;
-          if (f.sym === s.sym && f.idx !== s.idx) {
-            f.btn.dataset.done = s.btn.dataset.done = "1"; matchedMem += 2; openMem = [];
-            if (matchedMem === memCards.length) {
-              const first = awardOnce("completedLectures", "memory_game_1", 15, 1);
-              document.getElementById("memoryStatus").textContent = first ? "أحسنت! +15 نقطة و1 نجمة." : "أحسنت!";
-            }
-          } else { setTimeout(() => { f.btn.textContent = s.btn.textContent = "؟"; openMem = []; }, 600); }
-        }
-      };
-      memBoard.appendChild(btn);
-    });
-
-    /* ========= ثانياً: مكتبة المحاضرات + اختبار قصير لكل قسم ========= */
-    const lectures = [
-      { id: "lec_emotions", cat: "الصحة النفسية", title: "فهم المشاعر والتعبير عنها", why: "تساعدنا على طلب الدعم وتجنب سوء الفهم.", steps: "سمّ شعورك، خذ نفساً هادئاً، وتحدث مع شخص تثق به.", trouble: "استخدم بطاقات المشاعر أو اطلب مساعدة المختص." },
-      { id: "lec_confidence", cat: "الصحة النفسية", title: "الثقة بالنفس وتقبل الاختلاف", why: "كل شخص له قدراته الفريدة.", steps: "دوّن إنجازاً صغيراً يومياً ولا تقارن نفسك بالآخرين.", trouble: "تحدث مع أسرتك أو معلمك عند الشعور بالإحباط." },
-      { id: "lec_help", cat: "التواصل", title: "طلب المساعدة بلطف", why: "الاستقلالية تعني معرفة متى نحتاج مساعدة.", steps: "وجّه انتباه الشخص واطلب حاجتك بوضوح.", trouble: "إذا كان مشغولاً، انتظر لحظة أو اطلب من المشرف." },
-      { id: "lec_faces", cat: "التواصل", title: "فهم تعبيرات الوجه", why: "تدعم التواصل السريع في المواقف اليومية.", steps: "لاحظ العينين والفم مع سياق الموقف.", trouble: "اسأل بلطف عن المقصود إذا التبس عليك المعنى." },
-      { id: "lec_hygiene", cat: "مهارات الحياة", title: "النظافة الشخصية والترتيب", why: "تحافظ على الصحة والراحة اليومية.", steps: "اتبع قائمة خطوات ثابتة صباحاً ومساءً.", trouble: "اطلب جدولاً بصرياً مبسطاً من الأهل." },
-      { id: "lec_money", cat: "مهارات الحياة", title: "التعامل البسيط مع النقود", why: "يدعم الاستقلال أثناء التسوق.", steps: "جهّز المبلغ قبل الدفع وتحقق من الباقي.", trouble: "استعن بالمعلم أو الأهل في المبالغ الكبيرة." },
-      { id: "lec_safety", cat: "التكنولوجيا", title: "استخدام الإنترنت بأمان", why: "يحمي خصوصيتك وبياناتك.", steps: "لا تشارك كلمات المرور أو العنوان مع الغرباء.", trouble: "أغلق الصفحة فوراً وأخبر أهلك." },
-      { id: "lec_apps", cat: "التكنولوجيا", title: "أساسيات الهاتف والتطبيقات", why: "تسهّل الوصول للتعلم والتواصل.", steps: "فعّل أدوات الصوت والتكبير حسب حاجتك.", trouble: "راجع دليل المساعدة أو اطلب شرحاً خطوة بخطوة." },
-      { id: "lec_memory", cat: "التعليم وتنمية القدرات", title: "تنمية الذاكرة والتركيز", why: "تقوّي الربط بين المعلومات اليومية.", steps: "تدرب على ألعاب المطابقة لفترات قصيرة.", trouble: "خذ استراحة قصيرة ثم أعد المحاولة." }
-    ];
-
-    const sectionQuizzes = {
-      "الصحة النفسية": { id: "sq_mental", q: "ما أفضل خطوة عند الشعور بالغضب؟", opts: ["أخذ نفس هادئ والتحدث مع شخص أثق به", "إيذاء نفسي أو الآخرين"], ans: 0, cheer: "رائع! التعبير الآمن يحمي صحتك النفسية." },
-      "التواصل": { id: "sq_comm", q: "كيف أطلب مساعدة في الفصل؟", opts: ["بإشارة أو كلمة واضحة ولطيفة", "بالصراخ دون توضيح"], ans: 0, cheer: "ممتاز! التواصل الواضح يسهّل حصولك على الدعم." },
-      "مهارات الحياة": { id: "sq_life", q: "ما فائدة الجدول البصري اليومي؟", opts: ["ينظم المهام ويقلل التوتر", "يزيد الفوضى"], ans: 0, cheer: "أحسنت! التنظيم خطوة كبيرة نحو الاستقلال." },
-      "التكنولوجيا": { id: "sq_tech", q: "ماذا أفعل لو طلب غريب كلمة مروري؟", opts: ["أرفض وأخبر أهلي أو معلمي", "أرسلها فوراً"], ans: 0, cheer: "بطل! الحفاظ على الخصوصية أمان لك." },
-      "التعليم وتنمية القدرات": { id: "sq_edu", q: "ما أفضل طريقة لتقوية الذاكرة؟", opts: ["التدريب القصير والمتكرر مع الراحة", "المذاكرة المتواصلة بلا راحة"], ans: 0, cheer: "عظيم! التكرار الهادئ يثبّت المعلومة." }
-    };
-
-    let activeCat = "الكل";
-    function renderLectureCats() {
-      const cats = ["الكل", ...Object.keys(sectionQuizzes)];
-      const el = document.getElementById("lectureCats"); el.innerHTML = "";
-      cats.forEach(c => {
-        const b = document.createElement("button"); b.type = "button"; b.className = `chip ${c === activeCat ? "active" : ""}`; b.textContent = c;
-        b.onclick = () => { activeCat = c; renderLectureCats(); renderLectures(); renderSectionQuizzes(); };
-        el.appendChild(b);
-      });
-    }
-    function renderLectures() {
-      const grid = document.getElementById("lecturesGrid"); grid.innerHTML = "";
-      lectures.filter(l => activeCat === "الكل" || l.cat === activeCat).forEach(l => {
-        const isDone = state.completedLectures.includes(l.id);
-        const card = document.createElement("article"); card.className = "card";
-        card.innerHTML = `<small style="color:var(--blue);font-weight:700;">${l.cat} ${isDone ? "• مكتملة ✅" : ""}</small><h3>${l.title}</h3><p><strong>الأهمية:</strong> ${l.why}</p><p><strong>الخطوات:</strong> ${l.steps}</p><p><strong>عند المشكلة:</strong> ${l.trouble}</p>`;
-        const row = document.createElement("div"); row.className = "chip-row";
-        const listenBtn = document.createElement("button"); listenBtn.type = "button"; listenBtn.className = "btn btn-blue btn-sm"; listenBtn.textContent = "🔊 استمع";
-        listenBtn.onclick = () => speakText(`${l.title}. ${l.why} ${l.steps}`);
-        const doneBtn = document.createElement("button"); doneBtn.type = "button"; doneBtn.className = "btn btn-outline btn-sm";
-        doneBtn.textContent = isDone ? "تم الإكمال ✓" : "إتمام المحاضرة (+10)";
-        doneBtn.onclick = () => { awardOnce("completedLectures", l.id, 10, 1); renderLectures(); };
-        row.append(listenBtn, doneBtn); card.appendChild(row); grid.appendChild(card);
-      });
-    }
-    function renderSectionQuizzes() {
-      const wrap = document.getElementById("sectionQuizzesWrap"); wrap.innerHTML = "";
-      const cats = activeCat === "الكل" ? Object.keys(sectionQuizzes) : [activeCat];
-      cats.forEach(cat => {
-        const qItem = sectionQuizzes[cat];
-        if (!qItem) return;
-        const box = document.createElement("div"); box.className = "section-quiz-box";
-        const already = state.answeredQuizzes.includes(qItem.id);
-        box.innerHTML = `<strong>اختبار قسم «${cat}» ${already ? "• تم كسب النجمة ⭐" : ""}</strong><p>${qItem.q}</p>`;
-        const row = document.createElement("div"); row.className = "chip-row";
-        const fb = document.createElement("div"); fb.className = "status-box"; fb.style.display = "none";
-        qItem.opts.forEach((opt, idx) => {
-          const btn = document.createElement("button"); btn.type = "button"; btn.className = "chip"; btn.textContent = opt;
-          btn.onclick = () => {
-            fb.style.display = "block";
-            if (idx === qItem.ans) {
-              const first = awardOnce("answeredQuizzes", qItem.id, 15, 1);
-              fb.textContent = first ? `النتيجة: ناجح ⭐ +1 نجمة و15 نقطة — ${qItem.cheer}` : `النتيجة: ناجح — ${qItem.cheer}`;
-              speakText(qItem.cheer);
-              renderSectionQuizzes();
-            } else {
-              fb.textContent = "النتيجة: حاول مرة أخرى — مفيش مشكلة، اقرأ الخطوات وجرب تاني.";
-              speakText("مفيش مشكلة، جرب تاني.");
-            }
-          };
-          row.appendChild(btn);
-        });
-        box.append(row, fb); wrap.appendChild(box);
-      });
-    }
-    function renderLecturesSummary() {
-      const count = state.completedLectures.filter(id => id.startsWith("lec_")).length;
-      document.getElementById("completedLecturesSummary").textContent = `المحاضرات المكتملة: ${count} / ${lectures.length}`;
-    }
-
-    /* ========= الاختبار العام ========= */
-    const quizData = [
-      { id: "q1", q: "ما هو التصرف الصحيح إذا شعرت بالضيق؟", opts: ["أعبّر عن مشاعري لشخص أثق به", "أكتم مشاعري دائماً"], ans: 0, why: "التعبير الآمن يخفف الضغط." },
-      { id: "q2", q: "هل يجب مشاركة كلمة المرور مع الغرباء؟", opts: ["نعم", "لا، أحافظ على خصوصيتي"], ans: 1, why: "كلمة المرور سرية." },
-      { id: "q3", q: "ما هي التحية الودودة عند اللقاء؟", opts: ["أهلاً وابتسامة", "السكوت وعدم الرد"], ans: 0, why: "التحية اللطيفة تبني تواصلاً إيجابياً." }
-    ];
-    let quizIdx = 0;
-    function renderQuiz() {
-      const item = quizData[quizIdx];
-      document.getElementById("quizQuestion").textContent = item.q;
-      document.getElementById("quizFeedback").style.display = "none";
-      const optsEl = document.getElementById("quizOptions"); optsEl.innerHTML = "";
-      item.opts.forEach((opt, i) => {
-        const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = opt;
-        b.onclick = () => {
-          const fb = document.getElementById("quizFeedback"); fb.style.display = "block";
-          if (i === item.ans) {
-            const first = awardOnce("answeredQuizzes", item.id, 15, 1);
-            fb.textContent = first ? `أحسنت! +15 نقطة و1 نجمة. ${item.why}` : `إجابة صحيحة! ${item.why}`;
-            speakText("أحسنت!");
-          } else { fb.textContent = `إجابة غير صحيحة. ${item.why}`; speakText("مفيش مشكلة، جرب تاني."); }
-        };
-        optsEl.appendChild(b);
-      });
-    }
-    document.getElementById("nextQuizBtn").onclick = () => { quizIdx = (quizIdx + 1) % quizData.length; renderQuiz(); };
-    document.getElementById("printGuideBtn").onclick = () => window.print();
-
-    renderHeader(); renderLectureCats(); renderLectures(); renderSectionQuizzes(); renderLecturesSummary(); renderQuiz();
-  </script>
-</body>
-</html>
+    <section id="learning
