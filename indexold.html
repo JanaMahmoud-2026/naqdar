@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جنى | نقدر الذكي</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">ن</span><div><strong>نقدر الذكي</strong><small>Nagdar Smart</small></div></div>
+      <span class="status"><i></i> جنى جاهزة للمساعدة</span>
+    </header>
+
+    <section class="call-layout" aria-label="محادثة جنى">
+      <section class="avatar-panel">
+        <div class="panel-heading">
+          <div><h1>اتكلمي مع جنى</h1><p>اكتبي سؤالك، وجنى هتساعدك.</p></div>
+          <span class="live-label">محادثة مباشرة</span>
+        </div>
+        <div id="avatar-stage" class="avatar-stage">
+          <div class="avatar-placeholder">
+            <div class="avatar-orb">ج</div>
+            <strong>مكان ظهور جنى ثلاثية الأبعاد</strong>
+            <span>أضيفي ملف jana.glb داخل assets/models</span>
+          </div>
+          <div id="avatar-caption" class="avatar-caption">أهلًا بيكي! أنا جنى، إزاي أقدر أساعدك؟</div>
+        </div>
+        <p class="hint">مهم: الإشارات الفعلية لن تعمل إلا بعد إضافة موديل مجهز للتحريك وحركات لغة إشارة مصرية موثقة.</p>
+      </section>
+
+      <aside class="chat-panel">
+        <div class="chat-title"><span class="chat-icon">✦</span><div><strong>محادثة جنى</strong><small>اكتبي أو اختاري موضوعًا</small></div></div>
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="message jana-message">أهلًا بيكي! اكتبي سؤالك، وأنا هحاول أساعدك.</div>
+        </div>
+        <div class="quick-actions">
+          <button type="button" data-prompt="عايزة أتعلم حرف الألف">تعلم حرف</button>
+          <button type="button" data-prompt="محتاجة مساعدة">مساعدة</button>
+          <button type="button" data-prompt="عايزة أتعلم الحساب">تعلم الحساب</button>
+        </div>
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="user-input">اكتبي سؤالك</label>
+          <input id="user-input" autocomplete="off" placeholder="اكتبي سؤالك هنا..." required>
+          <button type="submit">إرسال</button>
+        </form>
+        <p class="privacy-note">نسخة تجريبية: لا ترسلي بيانات شخصية أو معلومات حساسة.</p>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
